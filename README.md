@@ -57,7 +57,7 @@ npx astro dev --port 4410
 - (済 2026-11-29)D1「tomica-curation」・KV「tomica-curation-session」・R2「tomica-curation-media」を作成し、`wrangler.jsonc` に記入。`EMDASH_ENCRYPTION_KEY` は wrangler secret に登録済み(控えは .dev.vars、git に入れない)。`wrangler deploy --dry-run` で確認済み
 - (済 2026-11-29)`npm run deploy` で公開。管理者作成済み、trigram検索を posts・pages で有効化、Search Console に URLプレフィックスで登録(自動確認)、sitemap.xml 成功・sitemap-catalog.xml(247件)送信済み
 - (済 2026-11-29)GitHub henry12-masa/tomica の main への push で Cloudflare Workers Builds が自動デプロイ(ビルド `npm run build`、デプロイ `npx wrangler deploy`、プレビューのビルドは無効)。火・金の curation-sites-update に追加済み
-- Amazonの専用トラッキングID(`src/lib/amazon.ts`)、AdSenseの専用ユニット(`src/lib/ads.ts`)を差し替える
+- Amazonは共通タグ hitomi0303-22、AdSenseは巻き継ぐと同じユニットのまま使う(2026-11-29にユーザーが決定)
 - (済 2026-11-29)サイト名は「乗り継ぐ」に決定(仮称「転がし継ぐ」から変更)
 
 当サイトはファンによる非公式のサイトで、株式会社タカラトミーとは関係ありません。「トミカ」は株式会社タカラトミーの登録商標です。
