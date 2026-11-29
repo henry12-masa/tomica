@@ -12,7 +12,12 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 const DIR = new URL("./official/", import.meta.url);
 
 const nfkc = (s) => s.normalize("NFKC").replace(/\s+/g, " ").trim();
-const text = (html) => nfkc(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"'));
+const ENTITIES = { amp: "&", nbsp: " ", lt: "<", gt: ">", quot: '"', apos: "'", rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', reg: "®", copy: "©", trade: "™", times: "×", middot: "・", hellip: "…", ndash: "–", mdash: "—", uuml: "ü", ouml: "ö", auml: "ä", eacute: "é", egrave: "è" };
+const decode = (s) => s
+	.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+	.replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+	.replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+const text = (html) => nfkc(decode(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")));
 
 // 区分(タクソノミー grade)。公式の見出しから決める
 export const GROUPS = {

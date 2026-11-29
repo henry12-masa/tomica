@@ -441,15 +441,14 @@
 						"number"
 					]
 				}
-			}
-		],
-		"pages": [
+			},
 			{
-				"id": "about",
-				"slug": "about",
+				"id": "post-price-history",
+				"slug": "price-history",
 				"status": "published",
 				"data": {
-					"title": "このサイトについて",
+					"title": "トミカの値段の移り変わり:450円(税抜)から594円まで",
+					"excerpt": "通常のトミカとロングトミカの新車の値段が、いつ変わったのか。タカラトミー公式の新製品情報に載った価格を、発売月の順にたどりました。",
 					"content": [
 						{
 							"_type": "block",
@@ -460,7 +459,7 @@
 								{
 									"_type": "span",
 									"_key": "ks",
-									"text": "「乗り継ぐ」は、トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿サイトです。",
+									"text": "トミカの値段は、ずっと同じではありません。当サイトの名簿は、タカラトミー公式の「新製品情報」の月別ページに載った新車を集めたもので、どのページにもメーカー希望小売価格が書かれています。新車の価格を発売月の順に並べると、値段が変わった月が分かります。",
 									"marks": []
 								}
 							]
@@ -474,6 +473,3408 @@
 								{
 									"_type": "span",
 									"_key": "ku",
+									"text": "通常のトミカ(No.1〜120)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k10",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kx",
+									"href": "/monthly/2020-01"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kw",
+									"text": "名簿のはじまりの",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ky",
+									"text": "2020年1月",
+									"marks": [
+										"kx"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kz",
+									"text": "発売のNo.74 BMW Z4は、450円(税抜)です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k14",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k11",
+									"href": "/monthly/2020-04"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k12",
+									"text": "2020年4月",
+									"marks": [
+										"k11"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "発売のNo.19 スズキ KATANAから、495円(税込)になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k18",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k15",
+									"href": "/monthly/2022-07"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k16",
+									"text": "2022年7月",
+									"marks": [
+										"k15"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k17",
+									"text": "発売のNo.33 カロ・ビーから、550円(税込)になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1c",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k19",
+									"href": "/monthly/2025-03"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1a",
+									"text": "2025年3月",
+									"marks": [
+										"k19"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1b",
+									"text": "発売のNo.39 凍結防止剤散布車 NWS60BC5から、594円(税込)になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1e",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1d",
+									"text": "最初の450円(税抜)は税抜きの書き方で、税込みにすると495円です。次の495円(税込)と同じ値段で、書き方が税込みに変わっただけです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1g",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1f",
+									"text": "ロングトミカ(No.121〜150)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1l",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1i",
+									"href": "/monthly/2020-03"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1h",
+									"text": "名簿のはじまりの",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k1j",
+									"text": "2020年3月",
+									"marks": [
+										"k1i"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1k",
+									"text": "発売のNo.137 海上保安庁 スーパーピューマ H225は、900円(税抜)です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1p",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1m",
+									"href": "/monthly/2020-06"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1n",
+									"text": "2020年6月",
+									"marks": [
+										"k1m"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1o",
+									"text": "発売のNo.124 京阪電車きかんしゃトーマス号2020から、990円(税込)になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1t",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1q",
+									"href": "/monthly/2022-09"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1r",
+									"text": "2022年9月",
+									"marks": [
+										"k1q"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1s",
+									"text": "発売のNo.127 三菱ふそう スーパーグレート コンクリートポンプ車から、1,045円(税込)になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1x",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1u",
+									"href": "/monthly/2025-03"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1v",
+									"text": "2025年3月",
+									"marks": [
+										"k1u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1w",
+									"text": "発売のNo.143 日立建機 油圧ショベル ZX210-7 SLF と重機搬送車から、1,100円(税込)になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1z",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1y",
+									"text": "いまの値段",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k21",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k20",
+									"text": "公式の商品ラインナップのページには、No.1〜120が各594円(税込)、No.121〜150(ロングタイプ)が各1,100円(税込)と書かれています(2026年11月29日時点)。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k23",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k22",
+									"text": "読むときの注意",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k25",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k24",
+									"text": "ここに書いたのは、新車が出たときに公式の新製品情報に載った値段です。前から売られている車の値段が、同じ月にそろって変わったかどうかは、公式の資料で確かめられないため書いていません。販売店の売り値も、メーカー希望小売価格とは違うことがあります。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": [
+						"beginner"
+					]
+				}
+			},
+			{
+				"id": "post-new-cars-2025",
+				"slug": "new-cars-2025",
+				"status": "published",
+				"data": {
+					"title": "2025年に出たトミカの新車(No.1〜150):全28台",
+					"excerpt": "2025年に発売された番号つきのトミカ28台を、発売月の順に並べました。どの車と入れ替わったかも、公式の新製品情報のとおりに書いています。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k27",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k26",
+									"text": "2025年に、番号つきのトミカ(No.1〜150)の新車は28台出ました。うちロングトミカ(No.121〜150)は4台です。ここではタカラトミー公式の新製品情報に載った順に、月ごとに並べます。かっこの中は、公式ページに書かれている「入れ替わる車」です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k29",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k28",
+									"text": "月ごとの新車",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2j",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2a",
+									"href": "/monthly/2025-01"
+								},
+								{
+									"_type": "link",
+									"_key": "k2d",
+									"href": "/number/81"
+								},
+								{
+									"_type": "link",
+									"_key": "k2g",
+									"href": "/number/86"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2b",
+									"text": "1月",
+									"marks": [
+										"k2a"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2c",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2e",
+									"text": "No.81",
+									"marks": [
+										"k2d"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2f",
+									"text": " ダイハツ ロッキー パトロールカー(No.81 スズキ ワゴンRスマイルと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2h",
+									"text": "No.86",
+									"marks": [
+										"k2g"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2i",
+									"text": " ダイハツ ムーヴ キャンバス(No.86 トヨタ GR 86と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2t",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2k",
+									"href": "/monthly/2025-02"
+								},
+								{
+									"_type": "link",
+									"_key": "k2n",
+									"href": "/number/28"
+								},
+								{
+									"_type": "link",
+									"_key": "k2q",
+									"href": "/number/33"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2l",
+									"text": "2月",
+									"marks": [
+										"k2k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2m",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2o",
+									"text": "No.28",
+									"marks": [
+										"k2n"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2p",
+									"text": " テスラ モデル Y(No.28 SUBARU BRZと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2r",
+									"text": "No.33",
+									"marks": [
+										"k2q"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2s",
+									"text": " 日産 スカイライン パトロールカー(No.33 カロ・ビーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k36",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2u",
+									"href": "/monthly/2025-03"
+								},
+								{
+									"_type": "link",
+									"_key": "k2x",
+									"href": "/number/39"
+								},
+								{
+									"_type": "link",
+									"_key": "k30",
+									"href": "/number/62"
+								},
+								{
+									"_type": "link",
+									"_key": "k33",
+									"href": "/number/143"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2v",
+									"text": "3月",
+									"marks": [
+										"k2u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2w",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2y",
+									"text": "No.39",
+									"marks": [
+										"k2x"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2z",
+									"text": " 凍結防止剤散布車 NWS60BC5(No.39 ホンダ ステップワゴンと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k31",
+									"text": "No.62",
+									"marks": [
+										"k30"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k32",
+									"text": " トヨタ クラウン セダン(No.62 ラフェラーリと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k34",
+									"text": "No.143",
+									"marks": [
+										"k33"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k35",
+									"text": " 日立建機 油圧ショベル ZX210-7 SLF と重機搬送車(No.143 きかんしゃヒロと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3g",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k37",
+									"href": "/monthly/2025-04"
+								},
+								{
+									"_type": "link",
+									"_key": "k3a",
+									"href": "/number/40"
+								},
+								{
+									"_type": "link",
+									"_key": "k3d",
+									"href": "/number/44"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k38",
+									"text": "4月",
+									"marks": [
+										"k37"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k39",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3b",
+									"text": "No.40",
+									"marks": [
+										"k3a"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3c",
+									"text": " ミスタードーナツ 移動販売車(No.40 消防活動二輪車 クイックアタッカーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3e",
+									"text": "No.44",
+									"marks": [
+										"k3d"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3f",
+									"text": " ホンダ フリード(No.44 日産 NV400 EV救急車と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3q",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3h",
+									"href": "/monthly/2025-05"
+								},
+								{
+									"_type": "link",
+									"_key": "k3k",
+									"href": "/number/106"
+								},
+								{
+									"_type": "link",
+									"_key": "k3n",
+									"href": "/number/115"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3i",
+									"text": "5月",
+									"marks": [
+										"k3h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3j",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3l",
+									"text": "No.106",
+									"marks": [
+										"k3k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3m",
+									"text": " 西濃運輸 カンガルー便トラック(No.106 ホンダ CT125・ハンターカブと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3o",
+									"text": "No.115",
+									"marks": [
+										"k3n"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3p",
+									"text": " トヨタ センチュリー(No.115 ホンダ FU655 ラッキーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k43",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3r",
+									"href": "/monthly/2025-06"
+								},
+								{
+									"_type": "link",
+									"_key": "k3u",
+									"href": "/number/36"
+								},
+								{
+									"_type": "link",
+									"_key": "k3x",
+									"href": "/number/80"
+								},
+								{
+									"_type": "link",
+									"_key": "k40",
+									"href": "/number/144"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3s",
+									"text": "6月",
+									"marks": [
+										"k3r"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3t",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3v",
+									"text": "No.36",
+									"marks": [
+										"k3u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3w",
+									"text": " ホンダ アコード(No.36 BMW i4と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3y",
+									"text": "No.80",
+									"marks": [
+										"k3x"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3z",
+									"text": " プロパンガス配送車(No.80 ジープ ラングラーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k41",
+									"text": "No.144",
+									"marks": [
+										"k40"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k42",
+									"text": " スーパーアンビュランス(No.144 日野プロフィア トレーラー/日産 コンテナと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4d",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k44",
+									"href": "/monthly/2025-07"
+								},
+								{
+									"_type": "link",
+									"_key": "k47",
+									"href": "/number/47"
+								},
+								{
+									"_type": "link",
+									"_key": "k4a",
+									"href": "/number/48"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k45",
+									"text": "7月",
+									"marks": [
+										"k44"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k46",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k48",
+									"text": "No.47",
+									"marks": [
+										"k47"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k49",
+									"text": " 日産 ノート オーラ(No.47 EQS バイ メルセデス-EQと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4b",
+									"text": "No.48",
+									"marks": [
+										"k4a"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4c",
+									"text": " ヤマト運輸 EV集配トラック(No.48 日産 スカイライン GT-R(BNR32)と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4n",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4e",
+									"href": "/monthly/2025-08"
+								},
+								{
+									"_type": "link",
+									"_key": "k4h",
+									"href": "/number/87"
+								},
+								{
+									"_type": "link",
+									"_key": "k4k",
+									"href": "/number/109"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4f",
+									"text": "8月",
+									"marks": [
+										"k4e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4g",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4i",
+									"text": "No.87",
+									"marks": [
+										"k4h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4j",
+									"text": " 散水車(No.87 トヨタ GR スープラ 富士スピードウェイ セーフティーカーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4l",
+									"text": "No.109",
+									"marks": [
+										"k4k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4m",
+									"text": " ホンダ ヴェゼル(No.109 しまじろう シーパーク シャトルバスと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k50",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4o",
+									"href": "/monthly/2025-09"
+								},
+								{
+									"_type": "link",
+									"_key": "k4r",
+									"href": "/number/10"
+								},
+								{
+									"_type": "link",
+									"_key": "k4u",
+									"href": "/number/50"
+								},
+								{
+									"_type": "link",
+									"_key": "k4x",
+									"href": "/number/140"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4p",
+									"text": "9月",
+									"marks": [
+										"k4o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4q",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4s",
+									"text": "No.10",
+									"marks": [
+										"k4r"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4t",
+									"text": " ホンダ プレリュード(No.10 三菱 アウトランダーPHEVと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4v",
+									"text": "No.50",
+									"marks": [
+										"k4u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4w",
+									"text": " 三菱 デリカD:5 消防指揮車(No.50 トヨタ ノアと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4y",
+									"text": "No.140",
+									"marks": [
+										"k4x"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4z",
+									"text": " 海上保安庁 巡視船 あきつしま PLH32(No.140 三菱ふそう スーパーグレート ポールトレーラーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5a",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k51",
+									"href": "/monthly/2025-10"
+								},
+								{
+									"_type": "link",
+									"_key": "k54",
+									"href": "/number/17"
+								},
+								{
+									"_type": "link",
+									"_key": "k57",
+									"href": "/number/117"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k52",
+									"text": "10月",
+									"marks": [
+										"k51"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k53",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k55",
+									"text": "No.17",
+									"marks": [
+										"k54"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k56",
+									"text": " トヨタ ランドクルーザー 250(No.17 いすゞ エルフ 軌陸車と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k58",
+									"text": "No.117",
+									"marks": [
+										"k57"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k59",
+									"text": " スズキ スーパーキャリイ(No.117 日産 エクストレイルと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5k",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k5b",
+									"href": "/monthly/2025-11"
+								},
+								{
+									"_type": "link",
+									"_key": "k5e",
+									"href": "/number/8"
+								},
+								{
+									"_type": "link",
+									"_key": "k5h",
+									"href": "/number/99"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5c",
+									"text": "11月",
+									"marks": [
+										"k5b"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5d",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5f",
+									"text": "No.8",
+									"marks": [
+										"k5e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5g",
+									"text": " フェラーリ プロサングエ(No.8 日産 サクラと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5i",
+									"text": "No.99",
+									"marks": [
+										"k5h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5j",
+									"text": " スズキ ジムニー 多目的災害対策車(No.99 スバル フォレスター 消防指揮車と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5x",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k5l",
+									"href": "/monthly/2025-12"
+								},
+								{
+									"_type": "link",
+									"_key": "k5o",
+									"href": "/number/21"
+								},
+								{
+									"_type": "link",
+									"_key": "k5r",
+									"href": "/number/26"
+								},
+								{
+									"_type": "link",
+									"_key": "k5u",
+									"href": "/number/146"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5m",
+									"text": "12月",
+									"marks": [
+										"k5l"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5n",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5p",
+									"text": "No.21",
+									"marks": [
+										"k5o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5q",
+									"text": " 日産 リーフ(No.21 光岡 バディと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5s",
+									"text": "No.26",
+									"marks": [
+										"k5r"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5t",
+									"text": " スズキ スペーシア ギア(No.26 いすゞ エルフ 標識車と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5v",
+									"text": "No.146",
+									"marks": [
+										"k5u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5w",
+									"text": " ホットドッグカー(No.146 きかんしゃゴードンと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5z",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5y",
+									"text": "2025年のトミカの値段",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k67",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k61",
+									"href": "/monthly/2025-03"
+								},
+								{
+									"_type": "link",
+									"_key": "k64",
+									"href": "/posts/price-history"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k60",
+									"text": "2025年は、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k62",
+									"text": "2025年3月",
+									"marks": [
+										"k61"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k63",
+									"text": "発売の新車から、通常のトミカが594円(税込)になりました。それより前の月は550円(税込)です。くわしくは",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k65",
+									"text": "「トミカの値段の移り変わり:450円(税抜)から594円まで」",
+									"marks": [
+										"k64"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k66",
+									"text": "にまとめています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k69",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k68",
+									"text": "各車の番号のページでは、2020年からその番号に入った車を順に見られます。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": [
+						"number"
+					]
+				}
+			},
+			{
+				"id": "post-new-cars-2026",
+				"slug": "new-cars-2026",
+				"status": "published",
+				"data": {
+					"title": "2026年のトミカの新車(No.1〜150):全28台",
+					"excerpt": "2026年に発売・発売予定の番号つきのトミカ28台を、発売月の順に並べました。入れ替わる車も、公式の新製品情報のとおりに書いています。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k6b",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6a",
+									"text": "2026年の番号つきのトミカ(No.1〜150)の新車は、2026年11月29日時点で公式の新製品情報に載っている分で28台です。うちロングトミカ(No.121〜150)は4台です。まだ発売されていない月は「発売予定」と書いています。発売日や内容は、公式の発表で変わることがあります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6d",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6c",
+									"text": "月ごとの新車",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6n",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6e",
+									"href": "/monthly/2026-01"
+								},
+								{
+									"_type": "link",
+									"_key": "k6h",
+									"href": "/number/72"
+								},
+								{
+									"_type": "link",
+									"_key": "k6k",
+									"href": "/number/75"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6f",
+									"text": "1月",
+									"marks": [
+										"k6e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6g",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6i",
+									"text": "No.72",
+									"marks": [
+										"k6h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6j",
+									"text": " ジープ ラングラー(No.72 トヨタ クラウンと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6l",
+									"text": "No.75",
+									"marks": [
+										"k6k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6m",
+									"text": " ホンダ NSX パトロールカー(No.75 アキュラ インテグラと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6x",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6o",
+									"href": "/monthly/2026-02"
+								},
+								{
+									"_type": "link",
+									"_key": "k6r",
+									"href": "/number/43"
+								},
+								{
+									"_type": "link",
+									"_key": "k6u",
+									"href": "/number/82"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6p",
+									"text": "2月",
+									"marks": [
+										"k6o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6q",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6s",
+									"text": "No.43",
+									"marks": [
+										"k6r"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6t",
+									"text": " ランボルギーニ テメラリオ(No.43 ホンダ NSXと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6v",
+									"text": "No.82",
+									"marks": [
+										"k6u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6w",
+									"text": " 道路保安用品運搬トラック(No.82 トヨタ SORAと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7a",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6y",
+									"href": "/monthly/2026-03"
+								},
+								{
+									"_type": "link",
+									"_key": "k71",
+									"href": "/number/64"
+								},
+								{
+									"_type": "link",
+									"_key": "k74",
+									"href": "/number/102"
+								},
+								{
+									"_type": "link",
+									"_key": "k77",
+									"href": "/number/138"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6z",
+									"text": "3月",
+									"marks": [
+										"k6y"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k70",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k72",
+									"text": "No.64",
+									"marks": [
+										"k71"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k73",
+									"text": " ホンダ CB1000F(No.64 トヨタ ヴォクシーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k75",
+									"text": "No.102",
+									"marks": [
+										"k74"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k76",
+									"text": " DHL 配送車(No.102 トヨタ ヤリスクロス GR SPORTと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k78",
+									"text": "No.138",
+									"marks": [
+										"k77"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k79",
+									"text": " ホンダジェット エリート II(No.138 きかんしゃパーシーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7k",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7b",
+									"href": "/monthly/2026-04"
+								},
+								{
+									"_type": "link",
+									"_key": "k7e",
+									"href": "/number/84"
+								},
+								{
+									"_type": "link",
+									"_key": "k7h",
+									"href": "/number/94"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7c",
+									"text": "4月",
+									"marks": [
+										"k7b"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7d",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7f",
+									"text": "No.84",
+									"marks": [
+										"k7e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7g",
+									"text": " カルピス® ボトルカー(No.84 トヨタ クラウン 個人タクシーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7i",
+									"text": "No.94",
+									"marks": [
+										"k7h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7j",
+									"text": " 光岡 M55(No.94 日産 セレナと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7u",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7l",
+									"href": "/monthly/2026-05"
+								},
+								{
+									"_type": "link",
+									"_key": "k7o",
+									"href": "/number/16"
+								},
+								{
+									"_type": "link",
+									"_key": "k7r",
+									"href": "/number/89"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7m",
+									"text": "5月",
+									"marks": [
+										"k7l"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7n",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7p",
+									"text": "No.16",
+									"marks": [
+										"k7o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7q",
+									"text": " 日本交通 タクシー(No.16 トヨタ シエンタと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7s",
+									"text": "No.89",
+									"marks": [
+										"k7r"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7t",
+									"text": " トヨタ GR ヤリス(No.89 山岳救助車と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k87",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7v",
+									"href": "/monthly/2026-06"
+								},
+								{
+									"_type": "link",
+									"_key": "k7y",
+									"href": "/number/19"
+								},
+								{
+									"_type": "link",
+									"_key": "k81",
+									"href": "/number/57"
+								},
+								{
+									"_type": "link",
+									"_key": "k84",
+									"href": "/number/132"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7w",
+									"text": "6月",
+									"marks": [
+										"k7v"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7x",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7z",
+									"text": "No.19",
+									"marks": [
+										"k7y"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k80",
+									"text": " ホンダ Super-ONE(No.19 トヨタ プリウスと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k82",
+									"text": "No.57",
+									"marks": [
+										"k81"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k83",
+									"text": " 化石運搬車(No.57 アート引越センター トラックと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k85",
+									"text": "No.132",
+									"marks": [
+										"k84"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k86",
+									"text": " モリタ 小型オフロード消防車 レッドレディバグ & 搬送車(No.132 横浜市消防局 特別高度救助部隊 機動けん引工作車と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8h",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k88",
+									"href": "/monthly/2026-07"
+								},
+								{
+									"_type": "link",
+									"_key": "k8b",
+									"href": "/number/24"
+								},
+								{
+									"_type": "link",
+									"_key": "k8e",
+									"href": "/number/52"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k89",
+									"text": "7月",
+									"marks": [
+										"k88"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8a",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8c",
+									"text": "No.24",
+									"marks": [
+										"k8b"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8d",
+									"text": " キャンピングカー(No.24 三菱 デリカミニと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8f",
+									"text": "No.52",
+									"marks": [
+										"k8e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8g",
+									"text": " ミニクーパー SE カントリーマン All4(No.52 トヨタ GRカローラと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8r",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k8i",
+									"href": "/monthly/2026-08"
+								},
+								{
+									"_type": "link",
+									"_key": "k8l",
+									"href": "/number/6"
+								},
+								{
+									"_type": "link",
+									"_key": "k8o",
+									"href": "/number/76"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8j",
+									"text": "8月",
+									"marks": [
+										"k8i"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8k",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8m",
+									"text": "No.6",
+									"marks": [
+										"k8l"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8n",
+									"text": " マツダ CX-5(No.6 マツダ CX-60と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8p",
+									"text": "No.76",
+									"marks": [
+										"k8o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8q",
+									"text": " 日産 エクストレイル パトロールカー(No.76 ダイハツ ハイゼット JAF ロードサービスカーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k94",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k8s",
+									"href": "/monthly/2026-09"
+								},
+								{
+									"_type": "link",
+									"_key": "k8v",
+									"href": "/number/59"
+								},
+								{
+									"_type": "link",
+									"_key": "k8y",
+									"href": "/number/93"
+								},
+								{
+									"_type": "link",
+									"_key": "k91",
+									"href": "/number/136"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8t",
+									"text": "9月",
+									"marks": [
+										"k8s"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8u",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8w",
+									"text": "No.59",
+									"marks": [
+										"k8v"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8x",
+									"text": " 三菱ふそう スーパーグレート(No.59 スバル レヴォーグと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8z",
+									"text": "No.93",
+									"marks": [
+										"k8y"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k90",
+									"text": " 日産 エルグランド(No.93 マツダ CX-5 道路パトロールカーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k92",
+									"text": "No.136",
+									"marks": [
+										"k91"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k93",
+									"text": " 古河ロックドリル ボルティンガー(B32RL)(No.136 UDトラックス クオン タンクローリーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9b",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k95",
+									"href": "/monthly/2026-10"
+								},
+								{
+									"_type": "link",
+									"_key": "k98",
+									"href": "/number/34"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k96",
+									"text": "10月",
+									"marks": [
+										"k95"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k97",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k99",
+									"text": "No.34",
+									"marks": [
+										"k98"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9a",
+									"text": " F80(No.34 いすゞ エルフと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9o",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9c",
+									"href": "/monthly/2026-11"
+								},
+								{
+									"_type": "link",
+									"_key": "k9f",
+									"href": "/number/30"
+								},
+								{
+									"_type": "link",
+									"_key": "k9i",
+									"href": "/number/85"
+								},
+								{
+									"_type": "link",
+									"_key": "k9l",
+									"href": "/number/114"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9d",
+									"text": "11月",
+									"marks": [
+										"k9c"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9e",
+									"text": ":",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9g",
+									"text": "No.30",
+									"marks": [
+										"k9f"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9h",
+									"text": " 三菱 デリカミニ(28日発売、No.30 三菱 トライトンと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9j",
+									"text": "No.85",
+									"marks": [
+										"k9i"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9k",
+									"text": " スバル フォレスター(No.85 三菱ふそう スーパーグレートと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9m",
+									"text": "No.114",
+									"marks": [
+										"k9l"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9n",
+									"text": " 植木屋さんトラック(No.114 ホンダ N-BOXと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ka1",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9p",
+									"href": "/monthly/2026-12"
+								},
+								{
+									"_type": "link",
+									"_key": "k9s",
+									"href": "/number/58"
+								},
+								{
+									"_type": "link",
+									"_key": "k9v",
+									"href": "/number/88"
+								},
+								{
+									"_type": "link",
+									"_key": "k9y",
+									"href": "/number/135"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9q",
+									"text": "12月",
+									"marks": [
+										"k9p"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9r",
+									"text": "(発売予定):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9t",
+									"text": "No.58",
+									"marks": [
+										"k9s"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9u",
+									"text": " 三菱 デリカD:5(No.58 グリコワゴンと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9w",
+									"text": "No.88",
+									"marks": [
+										"k9v"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9x",
+									"text": " 日産 フェアレディZ(No.88 日産 フェアレディZ NISMOと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9z",
+									"text": "No.135",
+									"marks": [
+										"k9y"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka0",
+									"text": " ホンダ スーパーカブ&リヤカー屋台(No.135 NX 日本通運 ウイングトレーラと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ka3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka2",
+									"text": "発売日が変わった車",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ka5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka4",
+									"text": "No.30 三菱 デリカミニは、公式の新製品情報で発売日が変更され、11月28日の発売になりました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kaa",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ka7",
+									"href": "/monthly"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka6",
+									"text": "新しい月の新車は、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ka8",
+									"text": "月別の新製品",
+									"marks": [
+										"ka7"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka9",
+									"text": "に順に足していきます。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": [
+						"number"
+					]
+				}
+			},
+			{
+				"id": "post-long-tomica",
+				"slug": "long-tomica",
+				"status": "published",
+				"data": {
+					"title": "ロングトミカ(No.121〜150)の新車:2020年から32台",
+					"excerpt": "バスやトレーラー、機関車など長い車が入るロングトミカ。2020年からの新車を、公式の新製品情報で年ごとにたどりました。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kac",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kab",
+									"text": "ロングトミカは、タカラトミー公式の商品ラインナップで「No.121〜150(ロングタイプ)」としてまとめられているトミカです。トレーラーやバス、電車、機関車のように車体の長い車が入ります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kae",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kad",
+									"text": "新車が出る月",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kag",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kaf",
+									"text": "当サイトの名簿(公式の新製品情報、2020年1月〜)にあるロングトミカの新車32台は、どれも3月・6月・9月・12月のどれかの発売です。通常のトミカ(No.1〜120)は、84か月のうち79か月が「1か月に2台」でした。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kai",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kah",
+									"text": "年ごとの新車",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kb2",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kak",
+									"href": "/number/137"
+								},
+								{
+									"_type": "link",
+									"_key": "kan",
+									"href": "/number/124"
+								},
+								{
+									"_type": "link",
+									"_key": "kaq",
+									"href": "/number/129"
+								},
+								{
+									"_type": "link",
+									"_key": "kat",
+									"href": "/number/141"
+								},
+								{
+									"_type": "link",
+									"_key": "kaw",
+									"href": "/number/142"
+								},
+								{
+									"_type": "link",
+									"_key": "kaz",
+									"href": "/number/143"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kaj",
+									"text": "2020年(6台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kal",
+									"text": "No.137",
+									"marks": [
+										"kak"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kam",
+									"text": " 海上保安庁 スーパーピューマ H225(3月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kao",
+									"text": "No.124",
+									"marks": [
+										"kan"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kap",
+									"text": " 京阪電車きかんしゃトーマス号2020(6月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kar",
+									"text": "No.129",
+									"marks": [
+										"kaq"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kas",
+									"text": " 宇部興産 ダブルストレーラー(9月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kau",
+									"text": "No.141",
+									"marks": [
+										"kat"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kav",
+									"text": " 自衛隊 重装輪回収車(12月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kax",
+									"text": "No.142",
+									"marks": [
+										"kaw"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kay",
+									"text": " きかんしゃジェームス(12月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kb0",
+									"text": "No.143",
+									"marks": [
+										"kaz"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kb1",
+									"text": " きかんしゃヒロ(12月)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kbm",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kb4",
+									"href": "/number/144"
+								},
+								{
+									"_type": "link",
+									"_key": "kb7",
+									"href": "/number/145"
+								},
+								{
+									"_type": "link",
+									"_key": "kba",
+									"href": "/number/146"
+								},
+								{
+									"_type": "link",
+									"_key": "kbd",
+									"href": "/number/147"
+								},
+								{
+									"_type": "link",
+									"_key": "kbg",
+									"href": "/number/148"
+								},
+								{
+									"_type": "link",
+									"_key": "kbj",
+									"href": "/number/149"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kb3",
+									"text": "2021年(6台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kb5",
+									"text": "No.144",
+									"marks": [
+										"kb4"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kb6",
+									"text": " 日野プロフィア トレーラー/日産 コンテナ(3月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kb8",
+									"text": "No.145",
+									"marks": [
+										"kb7"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kb9",
+									"text": " 名古屋市消防局 30m級先端屈折式はしご車(6月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbb",
+									"text": "No.146",
+									"marks": [
+										"kba"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbc",
+									"text": " きかんしゃゴードン(6月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbe",
+									"text": "No.147",
+									"marks": [
+										"kbd"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbf",
+									"text": " UDトラックス クオン トレーラーダンプ(9月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbh",
+									"text": "No.148",
+									"marks": [
+										"kbg"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbi",
+									"text": " ハマー H2 リムジン(12月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbk",
+									"text": "No.149",
+									"marks": [
+										"kbj"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbl",
+									"text": " いすゞ ギガ 特殊高圧タンク輸送車(12月)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kc0",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kbo",
+									"href": "/number/150"
+								},
+								{
+									"_type": "link",
+									"_key": "kbr",
+									"href": "/number/123"
+								},
+								{
+									"_type": "link",
+									"_key": "kbu",
+									"href": "/number/127"
+								},
+								{
+									"_type": "link",
+									"_key": "kbx",
+									"href": "/number/121"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbn",
+									"text": "2022年(4台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbp",
+									"text": "No.150",
+									"marks": [
+										"kbo"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbq",
+									"text": " 三菱ふそう スーパーグレート 漁船輸送車(3月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbs",
+									"text": "No.123",
+									"marks": [
+										"kbr"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbt",
+									"text": " ガリガリ君フルトレーラー(6月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbv",
+									"text": "No.127",
+									"marks": [
+										"kbu"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbw",
+									"text": " 三菱ふそう スーパーグレート コンクリートポンプ車(9月)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kby",
+									"text": "No.121",
+									"marks": [
+										"kbx"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbz",
+									"text": " 市原市消防局 スクラムフォース(12月、No.121 全地形対応車 レッドサラマンダー/エクストリームVと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kce",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kc2",
+									"href": "/number/135"
+								},
+								{
+									"_type": "link",
+									"_key": "kc5",
+									"href": "/number/140"
+								},
+								{
+									"_type": "link",
+									"_key": "kc8",
+									"href": "/number/136"
+								},
+								{
+									"_type": "link",
+									"_key": "kcb",
+									"href": "/number/129"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc1",
+									"text": "2023年(4台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kc3",
+									"text": "No.135",
+									"marks": [
+										"kc2"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kc4",
+									"text": " NX 日本通運 ウイングトレーラ(3月、No.135 ミシュラン モータースポーツトランスポーターと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kc6",
+									"text": "No.140",
+									"marks": [
+										"kc5"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kc7",
+									"text": " 三菱ふそう スーパーグレート ポールトレーラー(6月、No.140 コマツ モータグレーダ GD675-6と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kc9",
+									"text": "No.136",
+									"marks": [
+										"kc8"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kca",
+									"text": " UDトラックス クオン タンクローリー(9月、No.136 コマツ ハーベスタ 931XCと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kcc",
+									"text": "No.129",
+									"marks": [
+										"kcb"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcd",
+									"text": " いすゞ エルガ 大阪シティバス(12月、No.129 宇部興産 ダブルストレーラーと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kcs",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kcg",
+									"href": "/number/142"
+								},
+								{
+									"_type": "link",
+									"_key": "kcj",
+									"href": "/number/149"
+								},
+								{
+									"_type": "link",
+									"_key": "kcm",
+									"href": "/number/150"
+								},
+								{
+									"_type": "link",
+									"_key": "kcp",
+									"href": "/number/142"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kcf",
+									"text": "2024年(4台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kch",
+									"text": "No.142",
+									"marks": [
+										"kcg"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kci",
+									"text": " いすゞ ギガ 重機搬送車(3月、No.142 きかんしゃジェームスと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kck",
+									"text": "No.149",
+									"marks": [
+										"kcj"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcl",
+									"text": " HRC モーターホーム(6月、No.149 いすゞ ギガ 特殊高圧タンク輸送車と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kcn",
+									"text": "No.150",
+									"marks": [
+										"kcm"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kco",
+									"text": " 江ノ電300形(9月、No.150 三菱ふそう スーパーグレート 漁船輸送車と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kcq",
+									"text": "No.142",
+									"marks": [
+										"kcp"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcr",
+									"text": " スバル サンバー キッチントレーラー(12月、No.142 いすゞ ギガ 重機搬送車と入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kd6",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kcu",
+									"href": "/number/143"
+								},
+								{
+									"_type": "link",
+									"_key": "kcx",
+									"href": "/number/144"
+								},
+								{
+									"_type": "link",
+									"_key": "kd0",
+									"href": "/number/140"
+								},
+								{
+									"_type": "link",
+									"_key": "kd3",
+									"href": "/number/146"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kct",
+									"text": "2025年(4台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kcv",
+									"text": "No.143",
+									"marks": [
+										"kcu"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcw",
+									"text": " 日立建機 油圧ショベル ZX210-7 SLF と重機搬送車(3月、No.143 きかんしゃヒロと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kcy",
+									"text": "No.144",
+									"marks": [
+										"kcx"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcz",
+									"text": " スーパーアンビュランス(6月、No.144 日野プロフィア トレーラー/日産 コンテナと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kd1",
+									"text": "No.140",
+									"marks": [
+										"kd0"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kd2",
+									"text": " 海上保安庁 巡視船 あきつしま PLH32(9月、No.140 三菱ふそう スーパーグレート ポールトレーラーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kd4",
+									"text": "No.146",
+									"marks": [
+										"kd3"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kd5",
+									"text": " ホットドッグカー(12月、No.146 きかんしゃゴードンと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kdk",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kd8",
+									"href": "/number/138"
+								},
+								{
+									"_type": "link",
+									"_key": "kdb",
+									"href": "/number/132"
+								},
+								{
+									"_type": "link",
+									"_key": "kde",
+									"href": "/number/136"
+								},
+								{
+									"_type": "link",
+									"_key": "kdh",
+									"href": "/number/135"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd7",
+									"text": "2026年(4台):",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kd9",
+									"text": "No.138",
+									"marks": [
+										"kd8"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kda",
+									"text": " ホンダジェット エリート II(3月、No.138 きかんしゃパーシーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kdc",
+									"text": "No.132",
+									"marks": [
+										"kdb"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdd",
+									"text": " モリタ 小型オフロード消防車 レッドレディバグ & 搬送車(6月、No.132 横浜市消防局 特別高度救助部隊 機動けん引工作車と入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kdf",
+									"text": "No.136",
+									"marks": [
+										"kde"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdg",
+									"text": " 古河ロックドリル ボルティンガー(B32RL)(9月、No.136 UDトラックス クオン タンクローリーと入れ替わり)、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kdi",
+									"text": "No.135",
+									"marks": [
+										"kdh"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdj",
+									"text": " ホンダ スーパーカブ&リヤカー屋台(12月発売予定、No.135 NX 日本通運 ウイングトレーラと入れ替わり)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kdm",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdl",
+									"text": "値段",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kdr",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdo",
+									"href": "/posts/price-history"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdn",
+									"text": "ロングトミカの新車の値段は、2020年3月から900円(税抜)、2020年6月から990円(税込)、2022年9月から1,045円(税込)、2025年3月から1,100円(税込)です。くわしくは",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kdp",
+									"text": "「トミカの値段の移り変わり:450円(税抜)から594円まで」",
+									"marks": [
+										"kdo"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdq",
+									"text": "にまとめています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kdw",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdt",
+									"href": "/number"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kds",
+									"text": "番号ごとのいまの車と、入れ替わりの記録は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kdu",
+									"text": "番号ごとの移り変わり",
+									"marks": [
+										"kdt"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdv",
+									"text": "で見られます。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"beginner",
+						"number"
+					]
+				}
+			},
+			{
+				"id": "post-tomica-premium",
+				"slug": "tomica-premium",
+				"status": "published",
+				"data": {
+					"title": "トミカプレミアムの新製品:2020年から224件",
+					"excerpt": "大人向けのトミカプレミアムと、その仲間のシリーズの新製品は何件出ているのか。公式の新製品情報から、年ごと・シリーズごとに数えました。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kdy",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdx",
+									"text": "当サイトの区分「トミカプレミアム」には、タカラトミー公式の新製品情報で「トミカプレミアム」「トミカプレミアムunlimited」「トミカプレミアムRacing」などの見出しに載った商品をまとめています。見出しが「トミカプレミアム」の商品の多くには、通常のトミカとは別の2桁の番号がついています(例:29 ホンダ S660)。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke0",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdz",
+									"text": "シリーズごとの件数",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke1",
+									"text": "2020年1月から、2026年11月29日時点で公式に載っている発売予定の分までで、トミカプレミアムが111件、トミカプレミアムunlimitedが70件、トミカプレミアムRacingが23件、tomica custom worksが8件、tomica+が5件、トミカREBORNが5件、トミカ55周年 自動車メーカーコラボプロジェクトが2件です(区分の合計224件)。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke4",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke3",
+									"text": "年ごとの件数",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke5",
+									"text": "2020年は13件、2021年は14件、2022年は22件、2023年は30件、2024年は38件、2025年は47件、2026年は57件、2027年は3件です。2026年以降の数には、まだ発売されていない予定の分も入っています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke8",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke7",
+									"text": "1台のトミカプレミアムの値段",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kea",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke9",
+									"text": "見出しが「トミカプレミアム」の1台売りの商品(1,100円以下のもの)の値段を、年ごとにいちばん多かった値段(税込み)で見ると、2020年は880円(10件中9件)、2021年は880円(10件中9件)、2022年は880円(10件中6件)、2023年は935円(11件中11件)、2024年は935円(12件中11件)、2025年は990円(12件中9件)、2026年は990円(12件中12件)、2027年は990円(1件中1件)です。2020年の初めの商品は税抜きの書き方で、税込みに直して数えています。同じ年でも、記念仕様などで値段の違う商品があります。セット品や、ジオラマつきの商品はもっと高くなります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kec",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "keb",
+									"text": "名簿で見る",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "keh",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kee",
+									"href": "/catalog/premium"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ked",
+									"text": "すべての商品は、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kef",
+									"text": "トミカプレミアムの名簿",
+									"marks": [
+										"kee"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "keg",
+									"text": "で年ごとに見られます。商品ごとに公式の新製品情報へのリンクもつけています。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"premium"
+					]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "このサイトについて",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kej",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kei",
+									"text": "「乗り継ぐ」は、トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿サイトです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kel",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kek",
 									"text": "名簿の出典",
 									"marks": []
 								}
@@ -481,13 +3882,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "kx",
+							"_key": "ken",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "kw",
+									"_key": "kem",
 									"text": "名簿は、タカラトミー公式サイトの「トミカ 新製品情報」の月別ページ(takaratomy.co.jp/products/tomica/new/)に載っている商品から作っています。公式の月別ページは2020年1月分からあるので、名簿も2020年1月からです。いまの車は、公式の「商品ラインナップ」(No.1〜150)によります。",
 									"marks": []
 								}
@@ -495,13 +3896,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "kz",
+							"_key": "kep",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "ky",
+									"_key": "keo",
 									"text": "発売月・発売日・価格(メーカー希望小売価格)・機能・入れ替わる車・初回特別仕様の注記は、どれも公式ページに書かれている内容です。発売日の変更があった商品は、変更後の月に入れています。区分(通常・ロング・プレミアムなど)は、公式ページの見出しをもとに当サイトでまとめたものです。",
 									"marks": []
 								}
@@ -509,13 +3910,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "k11",
+							"_key": "ker",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k10",
+									"_key": "keq",
 									"text": "2026-11-29時点の情報です。",
 									"marks": []
 								}
@@ -523,13 +3924,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "k13",
+							"_key": "ket",
 							"style": "h2",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k12",
+									"_key": "kes",
 									"text": "載せていないもの",
 									"marks": []
 								}
@@ -537,13 +3938,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "k15",
+							"_key": "kev",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k14",
+									"_key": "keu",
 									"text": "2019年以前に発売された商品の発売月と、絶版の日付は載せていません。公式で確かめられないためです。商品の写真も載せていません。",
 									"marks": []
 								}
@@ -551,13 +3952,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "k17",
+							"_key": "kex",
 							"style": "h2",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k16",
+									"_key": "kew",
 									"text": "情報について",
 									"marks": []
 								}
@@ -565,13 +3966,13 @@
 						},
 						{
 							"_type": "block",
-							"_key": "k19",
+							"_key": "kez",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k18",
+									"_key": "key",
 									"text": "誤りに気づいたら、ぜひ教えてください。当サイトはファンによる非公式のサイトで、株式会社タカラトミーとは関係ありません。「トミカ」は株式会社タカラトミーの登録商標です。",
 									"marks": []
 								}
