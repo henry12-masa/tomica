@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "emdash": {
-    "label": "転がし継ぐ",
+    "label": "乗り継ぐ",
     "seed": "seed/seed.json"
   },
   "scripts": {

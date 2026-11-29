@@ -1,4 +1,4 @@
-# 転がし継ぐ(仮称)
+# 乗り継ぐ
 
 トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿サイト。2020年1月からの全件と、No.1〜150の入れ替わりの記録つき。
 
@@ -58,6 +58,6 @@ npx astro dev --port 4410
 - (済 2026-11-29)`npm run deploy` で公開。管理者作成済み、trigram検索を posts・pages で有効化、Search Console に URLプレフィックスで登録(自動確認)、sitemap.xml 成功・sitemap-catalog.xml(247件)送信済み
 - (済 2026-11-29)GitHub henry12-masa/tomica の main への push で Cloudflare Workers Builds が自動デプロイ(ビルド `npm run build`、デプロイ `npx wrangler deploy`、プレビューのビルドは無効)。火・金の curation-sites-update に追加済み
 - Amazonの専用トラッキングID(`src/lib/amazon.ts`)、AdSenseの専用ユニット(`src/lib/ads.ts`)を差し替える
-- サイト名が決まったら「転がし継ぐ」を置き換える(`grep -r 転がし継ぐ`)
+- (済 2026-11-29)サイト名は「乗り継ぐ」に決定(仮称「転がし継ぐ」から変更)
 
 当サイトはファンによる非公式のサイトで、株式会社タカラトミーとは関係ありません。「トミカ」は株式会社タカラトミーの登録商標です。

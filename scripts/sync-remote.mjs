@@ -113,7 +113,7 @@ async function syncPosts() {
 	const count = { created: 0, updated: 0 };
 	const failures = [];
 	const posts = await listAll("posts");
-	// 筆者「転がし継ぐ編集部」(seed の byline-editorial)を付ける。見つからなければ筆者なしで保存する
+	// 筆者「乗り継ぐ編集部」(seed の byline-editorial)を付ける。見つからなければ筆者なしで保存する
 	let bylines;
 	try {
 		const result = await api("GET", "/admin/bylines?limit=100");

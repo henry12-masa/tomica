@@ -33,7 +33,7 @@
 :root {
 }
 
-/* ---- 転がし継ぐ: ブランドカラー(赤) ---- */
+/* ---- 乗り継ぐ: ブランドカラー(赤) ---- */
 :root {
 	--color-brand: light-dark(#b3121c, #ff8a8a);
 	--color-brand-hover: light-dark(#8e0d15, #ffb0b0);

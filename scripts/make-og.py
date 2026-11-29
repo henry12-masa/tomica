@@ -31,7 +31,7 @@ title = font(["yumindb.ttf", "YuGothB.ttc", "meiryob.ttc"], 104)
 sub = font(["YuGothM.ttc", "meiryo.ttc"], 40)
 small = font(["YuGothM.ttc", "meiryo.ttc"], 28)
 
-d.text((88, 240), "転がし継ぐ", font=title, fill=INK)
+d.text((88, 240), "乗り継ぐ", font=title, fill=INK)
 d.text((88, 382), "トミカの新製品を、月ごと・番号ごとにたどる", font=sub, fill=SUB)
 d.text((88, 452), "2020年1月からの全件 / No.1〜150の入れ替わり / 公式の発売情報で確認", font=small, fill=SUB)
 d.rectangle([88, 520, 152, 524], fill=RED)

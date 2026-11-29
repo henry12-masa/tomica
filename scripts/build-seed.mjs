@@ -10,12 +10,12 @@ const seed = {
 	$schema: "https://emdashcms.com/seed.schema.json",
 	version: "1",
 	meta: {
-		name: "転がし継ぐ",
+		name: "乗り継ぐ",
 		description: "トミカの新製品を、公式の発売情報で月ごと・番号ごとにたどれる名簿サイト",
-		author: "転がし継ぐ編集部",
+		author: "乗り継ぐ編集部",
 	},
 	settings: {
-		title: "転がし継ぐ",
+		title: "乗り継ぐ",
 		tagline: "トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿。2020年1月からの全件と、No.1〜150の入れ替わりの記録つき。",
 	},
 	collections: [
@@ -61,7 +61,7 @@ const seed = {
 			],
 		},
 	],
-	bylines: [{ id: "byline-editorial", slug: "editorial", displayName: "転がし継ぐ編集部" }],
+	bylines: [{ id: "byline-editorial", slug: "editorial", displayName: "乗り継ぐ編集部" }],
 	menus: [
 		{
 			name: "primary",
