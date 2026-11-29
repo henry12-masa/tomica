@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadCatalogIndex, ymLabel } from "../../lib/catalog";
+import { GROUP_GUIDE } from "../../lib/guide";
+
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+const fmt = new Intl.NumberFormat("ja-JP");
+---
+
+<Base
+	title="トミカ 新製品名簿(区分別・2020年〜)"
+	description={`2020年1月からのトミカ新製品${fmt.format(index.total)}件を、通常トミカ・ロングトミカ・トミカプレミアム・ドリームトミカなどの区分と年で並べた名簿。タカラトミー公式の新製品情報で確かめています。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">All Releases</p>
+			<h1 class="intro__title">区分別の名簿</h1>
+			<p class="intro__lead">
+				{ymLabel(index.first)}から{ymLabel(index.last)}までに公式の新製品情報に載った<strong>{fmt.format(index.total)}件</strong>を、区分ごとに並べました。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="区分の一覧">
+		<div class="frame">
+			<ul class="pf-grid">
+				{
+					index.groups.map((p) => (
+						<li>
+							<a href={`/catalog/${p.slug}`} class="pf">
+								<span class="pf__name">{p.label}</span>
+								<span class="pf__meta">{GROUP_GUIDE[p.slug]?.short}</span>
+								<span class="pf__count">
+									{fmt.format(p.count)}
+									<small>件</small>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<p class="source">
+				出典:タカラトミー公式「トミカ 新製品情報」の月別ページ(2020年1月〜、{index.updated}取得)。区分は公式ページの見出し(「トミカシリーズ」「トミカプレミアム」など)をもとに当サイトでまとめたものです。<a href="/guide">区分の説明</a>
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pf-grid {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+		gap: var(--spacing-3);
+	}
+
+	.pf {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-1);
+		height: 100%;
+		padding: var(--spacing-4) var(--spacing-5);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.pf:hover {
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.pf__name {
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+	}
+
+	.pf__meta {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.pf__count {
+		margin-top: auto;
+		padding-top: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-2xl);
+		font-weight: 500;
+	}
+
+	.pf__count small {
+		margin-left: 0.15em;
+		font-family: var(--font-body);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>

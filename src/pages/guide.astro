@@ -1,0 +1,136 @@
+---
+import Base from "../layouts/Base.astro";
+import AmazonBox from "../components/AmazonBox.astro";
+import { loadCatalogIndex, loadGroupYear } from "../lib/catalog";
+import { GROUP_GUIDE } from "../lib/guide";
+import { TOOLS } from "../lib/amazon";
+
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+// 区分ごとに、いちばん新しい年の価格の幅(税込)を名簿から計算する
+const groups = await Promise.all(
+	index.groups.map(async (g) => {
+		const y = g.years.at(-1)![0];
+		const items = (await loadGroupYear(g.slug, y, Astro.url.origin)) ?? [];
+		const prices = items.filter((i) => i.price != null && i.tax !== "抜").map((i) => i.price!);
+		const min = prices.length ? Math.min(...prices) : null;
+		const max = prices.length ? Math.max(...prices) : null;
+		return { ...g, year: y, min, max, guide: GROUP_GUIDE[g.slug] };
+	}),
+);
+const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
+---
+
+<Base
+	title="トミカの区分ガイド(通常・ロング・プレミアム・ドリームなど)"
+	description="通常のトミカ(No.1〜120)、ロングトミカ(No.121〜150)、トミカプレミアム、ドリームトミカ、トミカワールドなど、トミカの区分の違いを、公式の情報と名簿の価格でまとめたガイド。"
+>
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">Guide</p>
+			<h1 class="intro__title">区分ガイド</h1>
+			<p class="intro__lead">
+				トミカの新製品は、公式の新製品情報で「トミカシリーズ」「トミカプレミアム」「ドリームトミカ」などの見出しに分かれて載っています。当サイトではそれを8つの区分にまとめました。価格は、名簿に入っているいちばん新しい年の商品のメーカー希望小売価格(税込)の幅です。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="区分">
+		<div class="frame grid">
+			{
+				groups.map((g) => (
+					<article class="card" id={g.slug}>
+						<h2 class="card__title">{g.label}</h2>
+						{g.guide && <p class="card__short">{g.guide.short}</p>}
+						{g.guide && <p class="card__desc">{g.guide.desc}</p>}
+						<dl class="card__facts">
+							<div><dt>2020年からの新製品</dt><dd>{g.count}件</dd></div>
+							{g.min != null && (
+								<div><dt>{g.year}年の価格</dt><dd>{g.min === g.max ? yen(g.min) : `${yen(g.min)}〜${yen(g.max!)}`}</dd></div>
+							)}
+						</dl>
+						<a href={`/catalog/${g.slug}`} class="arrow-link">名簿を見る →</a>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="band section" aria-labelledby="tools-h">
+		<div class="frame">
+			<h2 id="tools-h" class="section-head__title">いっしょに探されるもの</h2>
+			<AmazonBox links={TOOLS} />
+			<p class="source">
+				出典:タカラトミー公式「商品ラインナップ」「新製品情報」({index.updated}取得)。区分の分け方と説明は当サイトによるものです。
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: var(--spacing-4);
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+		scroll-margin-top: var(--spacing-16);
+	}
+
+	.card__title {
+		font-size: var(--font-size-lg);
+	}
+
+	.card__short {
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.card__desc {
+		font-size: var(--font-size-sm);
+		line-height: 1.8;
+	}
+
+	.card__facts {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--spacing-2);
+		margin-block: var(--spacing-2);
+	}
+
+	.card__facts dt {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.card__facts dd {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+	}
+
+	.card .arrow-link {
+		margin-top: auto;
+	}
+
+	.section-head__title {
+		margin-bottom: var(--spacing-4);
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>

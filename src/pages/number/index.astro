@@ -1,0 +1,121 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadCatalogIndex, loadNumbers, ymLabel } from "../../lib/catalog";
+
+const [index, numbers] = await Promise.all([loadCatalogIndex(Astro.url.origin), loadNumbers(Astro.url.origin)]);
+if (!index || !numbers) return new Response("名簿データを読み込めませんでした", { status: 500 });
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const blocks = [
+	{ label: "No.1〜20", from: 1, to: 20 }, { label: "No.21〜40", from: 21, to: 40 }, { label: "No.41〜60", from: 41, to: 60 },
+	{ label: "No.61〜80", from: 61, to: 80 }, { label: "No.81〜100", from: 81, to: 100 }, { label: "No.101〜120", from: 101, to: 120 },
+	{ label: "No.121〜150(ロングタイプ)", from: 121, to: 150 },
+];
+---
+
+<Base
+	title="トミカ 番号別一覧(No.1〜150)と入れ替わりの記録"
+	description="トミカのNo.1〜150を番号ごとに。いま売られている車(公式ラインナップ)と、2020年以降にその番号で発売された車・入れ替わった車を、タカラトミー公式の情報でたどれます。"
+>
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">By Number</p>
+			<h1 class="intro__title">番号ごとの移り変わり</h1>
+			<p class="intro__lead">
+				トミカは番号が決まっていて、新しい車が出ると同じ番号の車と入れ替わります。番号を選ぶと、いまの車と、2020年1月からその番号で発売された車を順に見られます。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="番号の一覧">
+		<div class="frame blocks">
+			{
+				blocks.map((b) => (
+					<div>
+						<h2 class="block__title">{b.label}</h2>
+						<ul class="nums">
+							{numbers.filter((x) => x.no >= b.from && x.no <= b.to).map((x) => {
+								const last = x.history.at(-1);
+								return (
+									<li>
+										<a href={`/number/${x.no}`} class="num">
+											<span class="num__no">No.{x.no}</span>
+											<span class="num__name">{x.current ? x.current.n.replace(/^No\.\d+\s*/, "") : "—"}</span>
+											<span class="num__meta">
+												{x.history.length > 0 ? `2020年から${x.history.length}台・最新 ${ymLabel(last!.ym)}` : "2020年以降の新車なし"}
+											</span>
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				))
+			}
+			<p class="source">
+				出典:いまの車はタカラトミー公式「商品ラインナップ」(takaratomy.co.jp/products/tomica/lineup/regular/)、発売の記録は公式「新製品情報」の月別ページ(2020年1月〜)。{index.updated}に取得した内容です。2019年以前の発売は公式の月別ページがないため載せていません。
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.blocks {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-8);
+	}
+
+	.block__title {
+		margin-bottom: var(--spacing-3);
+		font-size: var(--font-size-lg);
+	}
+
+	.nums {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+		gap: var(--spacing-2);
+	}
+
+	.num {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		height: 100%;
+		padding: var(--spacing-3) var(--spacing-4);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.num:hover {
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.num__no {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.num__name {
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	.num__meta {
+		margin-top: auto;
+		padding-top: var(--spacing-1);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.source {
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>

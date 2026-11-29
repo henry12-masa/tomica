@@ -1,0 +1,98 @@
+---
+import Base from "../../layouts/Base.astro";
+import ItemTable from "../../components/ItemTable.astro";
+import AdUnit from "../../components/AdUnit.astro";
+import { GROUP_SHORT, loadCatalogIndex, loadMonth, officialUrl, thisMonth, ymLabel } from "../../lib/catalog";
+
+const { ym = "" } = Astro.params;
+if (!/^\d{4}-\d{2}$/.test(ym)) return Astro.rewrite("/404");
+const [index, items] = await Promise.all([loadCatalogIndex(Astro.url.origin), loadMonth(ym, Astro.url.origin)]);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+if (!items) return Astro.rewrite("/404");
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const pos = index.months.findIndex((m) => m[0] === ym);
+const prev = index.months[pos - 1]?.[0];
+const next = index.months[pos + 1]?.[0];
+const label = ymLabel(ym);
+const future = ym > thisMonth();
+
+const regular = items.filter((i) => i.g === "regular" || i.g === "long");
+const others = items.filter((i) => !(i.g === "regular" || i.g === "long"));
+const groups = [...new Set(others.map((i) => i.g))];
+const srcPages = [...new Set(items.map((i) => i.src))];
+const regNames = regular.map((i) => i.n.replace(/^No\.\d+\s*/, "")).slice(0, 3).join("・");
+---
+
+<Base
+	title={`${label}発売のトミカ新製品${future ? "(発売予定)" : ""}`}
+	description={`${label}${future ? "発売予定" : "発売"}のトミカ新製品${items.length}件。${regNames ? `通常トミカは${regNames}など。` : ""}番号・価格・入れ替わる車を公式の新製品情報で確かめた一覧です。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<a href="/monthly" class="arrow-link">← 月別の新製品</a>
+			<p class="eyebrow">{ym}</p>
+			<h1 class="intro__title">{label}のトミカ新製品</h1>
+			<p class="intro__lead">
+				{future ? "発売予定の" : ""}新製品は{items.length}件。うち通常のトミカ(No.1〜150)は{regular.length}台です。
+				{future && "発売日や内容は、公式の発表で変わることがあります。"}
+			</p>
+			<nav class="pager" aria-label="前後の月">
+				{prev ? <a href={`/monthly/${prev}`} class="btn btn--ghost btn--sm">← {ymLabel(prev)}</a> : <span />}
+				{next && <a href={`/monthly/${next}`} class="btn btn--ghost btn--sm">{ymLabel(next)} →</a>}
+			</nav>
+		</div>
+	</header>
+
+	<section class="band section" aria-labelledby="reg-h">
+		<div class="frame">
+			<h2 id="reg-h" class="section-head__title">通常のトミカ(No.1〜150)</h2>
+			{regular.length > 0 ? <ItemTable items={regular} caption={`${label}の通常トミカ`} /> : <p class="muted">この月は通常のトミカの新車はありません。</p>}
+			<AdUnit kind="article" />
+			{
+				groups.map((g) => (
+					<>
+						<h2 class="section-head__title group-h">{GROUP_SHORT[g]}</h2>
+						<ItemTable items={others.filter((i) => i.g === g)} showGroup={false} />
+					</>
+				))
+			}
+			<p class="source">
+				出典:タカラトミー公式「トミカ 新製品情報」{srcPages.map((s, i) => (
+					<>
+						{i > 0 && "・"}
+						<a href={officialUrl(s)} rel="noopener" target="_blank">{s}</a>
+					</>
+				))}({index.updated}取得)。価格はメーカー希望小売価格です。「入れ替わる車」は公式ページに書かれている車で、公式に記載があるのは2022年12月分からです。販売店・モールのオリジナルは、それぞれの店で売られる商品のためAmazonのリンクは付けていません。
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pager {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-6);
+	}
+
+	.section-head__title {
+		margin-bottom: var(--spacing-4);
+	}
+
+	.group-h {
+		margin-top: var(--spacing-10);
+	}
+
+	.muted {
+		color: var(--color-muted);
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>

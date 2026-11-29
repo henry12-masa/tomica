@@ -1,0 +1,276 @@
+---
+import { getEmDashCollection, getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import ItemTable from "../components/ItemTable.astro";
+import { loadCatalogIndex, loadMonth, thisMonth, ymLabel } from "../lib/catalog";
+import { GROUP_GUIDE } from "../lib/guide";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const [index, { entries: posts, cacheHint: postsHint }, settings] = await Promise.all([
+	loadCatalogIndex(Astro.url.origin),
+	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 3 }),
+	getSiteSettings(),
+]);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
+if (Astro.cache?.enabled) Astro.cache.set(postsHint);
+
+// 今月(なければ名簿のいちばん新しい月)と、その次の月
+const now = thisMonth();
+const months = index.months.map((m) => m[0]);
+const curYm = months.includes(now) ? now : months.filter((m) => m <= now).at(-1) ?? months.at(-1)!;
+const nextYm = months[months.indexOf(curYm) + 1];
+const [cur, next] = await Promise.all([loadMonth(curYm, Astro.url.origin), nextYm ? loadMonth(nextYm, Astro.url.origin) : null]);
+const regOf = (list: typeof cur) => (list ?? []).filter((i) => i.g === "regular" || i.g === "long");
+const fmt = new Intl.NumberFormat("ja-JP");
+const recent = [...index.months].reverse().slice(0, 12);
+---
+
+<Base title={siteTitle} description={siteTagline}>
+	<header class="band intro">
+		<div class="frame hero">
+			<div>
+				<p class="eyebrow">Tomica Release Catalog · 2020–</p>
+				<h1 class="intro__title hero__title">今月のトミカから、<br />番号の移り変わりまで。</h1>
+				<p class="intro__lead">{siteTagline}</p>
+				<div class="hero__actions">
+					<a href={`/monthly/${curYm}`} class="btn">{ymLabel(curYm)}の新製品</a>
+					<a href="/number" class="btn btn--ghost">番号ごとに見る</a>
+					<a href="/catalog" class="btn btn--ghost">区分別の名簿</a>
+					<a href="/guide" class="btn btn--ghost">区分ガイド</a>
+				</div>
+			</div>
+			<dl class="stats">
+				<div><dt>新製品の記録</dt><dd>{fmt.format(index.total)}<small>件</small></dd></div>
+				<div><dt>月別ページ</dt><dd>{index.months.length}<small>か月</small></dd></div>
+				<div><dt>番号</dt><dd>150<small>番</small></dd></div>
+				<div><dt>入れ替わりの記録</dt><dd>{index.withReplaces}<small>件</small></dd></div>
+			</dl>
+		</div>
+	</header>
+
+	<section class="band section" aria-labelledby="cur-h">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="cur-h" class="section-head__title">{ymLabel(curYm)}の通常トミカ</h2>
+				<a href={`/monthly/${curYm}`} class="arrow-link">{ymLabel(curYm)}の新製品をすべて見る({cur?.length ?? 0}件)→</a>
+			</div>
+			{regOf(cur).length ? <ItemTable items={regOf(cur)} /> : <p class="muted">この月は通常のトミカの新車はありません。</p>}
+			{
+				next && nextYm && (
+					<>
+						<div class="section-head next-head">
+							<h2 class="section-head__title">{ymLabel(nextYm)}の発売予定</h2>
+							<a href={`/monthly/${nextYm}`} class="arrow-link">すべて見る({next.length}件)→</a>
+						</div>
+						{regOf(next).length ? <ItemTable items={regOf(next)} /> : <p class="muted">通常のトミカの新車の予定は、まだ公式に載っていません。</p>}
+					</>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="band section" aria-labelledby="months-h">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="months-h" class="section-head__title">月別の新製品</h2>
+				<a href="/monthly" class="arrow-link">{ymLabel(index.first)}からすべて →</a>
+			</div>
+			<ul class="chips cloud">
+				{recent.map(([ym, n]) => <li><a href={`/monthly/${ym}`} class="chip">{ymLabel(ym)} <span class="count">{n}</span></a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="band section" aria-labelledby="num-h">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="num-h" class="section-head__title">番号から探す</h2>
+				<a href="/number" class="arrow-link">No.1〜150の一覧 →</a>
+			</div>
+			<form class="numform" action="/number" method="get" onsubmit="event.preventDefault(); const v = Number(this.no.value); if (v >= 1 && v <= 150) location.href = '/number/' + v;">
+				<label for="no-input">番号</label>
+				<span class="numform__prefix">No.</span>
+				<input id="no-input" name="no" type="number" min="1" max="150" inputmode="numeric" placeholder="1〜150" required />
+				<button type="submit" class="btn btn--sm">移り変わりを見る</button>
+			</form>
+		</div>
+	</section>
+
+	<section class="band section" aria-labelledby="groups-h">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="groups-h" class="section-head__title">区分から探す</h2>
+				<a href="/guide" class="arrow-link">区分ガイド →</a>
+			</div>
+			<ul class="chips cloud">
+				{index.groups.map((g) => <li><a href={`/catalog/${g.slug}`} class="chip" title={GROUP_GUIDE[g.slug]?.short}>{g.label} <span class="count">{g.count}</span></a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	{
+		posts.length > 0 && (
+			<section class="band section" aria-labelledby="features-heading">
+				<div class="frame">
+					<div class="section-head">
+						<h2 id="features-heading" class="section-head__title">特集</h2>
+						<a href="/posts" class="arrow-link">すべての特集 →</a>
+					</div>
+					<ul class="features">
+						{posts.map((post) => (
+							<li>
+								<a href={`/posts/${post.id}`} class="feature">
+									<span class="feature__title">{post.data.title}</span>
+									{post.data.excerpt && <span class="feature__excerpt">{post.data.excerpt}</span>}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		)
+	}
+</Base>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--spacing-8);
+	}
+
+	.hero__title {
+		max-width: none;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-6);
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(7rem, 1fr));
+		gap: var(--spacing-3);
+	}
+
+	.stats > div {
+		padding: var(--spacing-4);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.stats dt {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.stats dd {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-3xl);
+		font-weight: 500;
+		line-height: 1.1;
+	}
+
+	.stats small {
+		margin-left: 2px;
+		font-family: var(--font-body);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.next-head {
+		margin-top: var(--spacing-10);
+	}
+
+	.muted {
+		color: var(--color-muted);
+	}
+
+	.cloud {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+	}
+
+	.count {
+		margin-left: 2px;
+		font-family: var(--font-mono);
+		color: var(--color-muted);
+	}
+
+	.numform {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.numform label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.numform__prefix {
+		font-family: var(--font-mono);
+	}
+
+	.numform input {
+		width: 7rem;
+		min-height: 2.5rem;
+		padding: 0 var(--spacing-3);
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font: inherit;
+	}
+
+	.features {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: var(--spacing-4);
+	}
+
+	.feature {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		height: 100%;
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.feature__title {
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+		line-height: 1.45;
+	}
+
+	.feature__excerpt {
+		font-size: var(--font-size-sm);
+		line-height: 1.7;
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

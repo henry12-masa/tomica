@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import ItemTable from "../../components/ItemTable.astro";
+import AmazonBox from "../../components/AmazonBox.astro";
+import { loadCatalogIndex, loadGroupYear } from "../../lib/catalog";
+import { GROUP_GUIDE } from "../../lib/guide";
+import { amazonSearchUrl } from "../../lib/amazon";
+
+const { group = "" } = Astro.params;
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+const info = index.groups.find((g) => g.slug === group);
+if (!info) return Astro.rewrite("/404");
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const years = [...info.years].reverse();
+const lists = await Promise.all(years.map(([y]) => loadGroupYear(group, y, Astro.url.origin)));
+const guide = GROUP_GUIDE[group];
+const amazon = guide?.amazon ? [{ label: guide.amazon.label, url: amazonSearchUrl(guide.amazon.query) }] : [];
+---
+
+<Base
+	title={`${info.label}の新製品一覧(2020年〜)`}
+	description={`${info.label}の新製品${info.count}件を発売月の新しい順に。番号・価格・入れ替わる車を、タカラトミー公式の新製品情報で確かめた名簿です。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<a href="/catalog" class="arrow-link">← 区分別の名簿</a>
+			<p class="eyebrow">{info.count}件</p>
+			<h1 class="intro__title">{info.label}</h1>
+			{guide && <p class="intro__lead">{guide.desc}</p>}
+			<ul class="chips years">
+				{years.map(([y, n]) => <li><a href={`#y${y}`} class="chip">{y}年 <span class="count">{n}</span></a></li>)}
+			</ul>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="一覧">
+		<div class="frame">
+			{
+				years.map(([y], i) => (
+					<>
+						<h2 id={`y${y}`} class="section-head__title year-h">{y}年</h2>
+						<ItemTable items={[...(lists[i] ?? [])].reverse()} showGroup={false} caption={`${info.label} ${y}年`} />
+					</>
+				))
+			}
+			{amazon.length > 0 && <AmazonBox links={amazon} />}
+			<p class="source">
+				出典:タカラトミー公式「トミカ 新製品情報」の月別ページ({index.updated}取得)。区分は公式ページの見出しをもとに当サイトでまとめたものです。
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.years {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		margin-top: var(--spacing-5);
+	}
+
+	.count {
+		margin-left: 2px;
+		font-family: var(--font-mono);
+		color: var(--color-muted);
+	}
+
+	.year-h {
+		margin: var(--spacing-10) 0 var(--spacing-4);
+		scroll-margin-top: var(--spacing-16);
+	}
+
+	.year-h:first-child {
+		margin-top: 0;
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>

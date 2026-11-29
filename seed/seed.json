@@ -1,0 +1,585 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "転がし継ぐ",
+		"description": "トミカの新製品を、公式の発売情報で月ごと・番号ごとにたどれる名簿サイト",
+		"author": "転がし継ぐ編集部"
+	},
+	"settings": {
+		"title": "転がし継ぐ",
+		"tagline": "トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿。2020年1月からの全件と、No.1〜150の入れ替わりの記録つき。"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "特集",
+			"labelSingular": "特集",
+			"urlPattern": "/posts/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "タイトル",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "アイキャッチ",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "本文",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "抜粋",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "固定ページ",
+			"labelSingular": "固定ページ",
+			"urlPattern": "/pages/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "タイトル",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "本文",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "特集カテゴリ",
+			"labelSingular": "特集カテゴリ",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "guide",
+					"label": "入門ガイド"
+				},
+				{
+					"slug": "history",
+					"label": "トミカの歴史と記録"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "タグ",
+			"labelSingular": "タグ",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "beginner",
+					"label": "はじめての人へ"
+				},
+				{
+					"slug": "number",
+					"label": "番号と入れ替わり"
+				},
+				{
+					"slug": "premium",
+					"label": "トミカプレミアム"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-editorial",
+			"slug": "editorial",
+			"displayName": "転がし継ぐ編集部"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "メインメニュー",
+			"items": [
+				{
+					"type": "custom",
+					"label": "月別の新製品",
+					"url": "/monthly"
+				},
+				{
+					"type": "custom",
+					"label": "番号ごと",
+					"url": "/number"
+				},
+				{
+					"type": "custom",
+					"label": "区分別の名簿",
+					"url": "/catalog"
+				},
+				{
+					"type": "custom",
+					"label": "区分ガイド",
+					"url": "/guide"
+				},
+				{
+					"type": "custom",
+					"label": "特集",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "このサイトについて",
+					"url": "/pages/about"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "サイドバー",
+			"description": "特集記事ページに表示",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "検索"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "特集カテゴリ"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "新しい特集",
+					"props": {
+						"count": 5,
+						"showDate": false
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "フッター",
+			"description": "フッターに表示",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "編集方針",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "f0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "f1",
+									"text": "名簿はタカラトミー公式の新製品情報と商品ラインナップで確かめた内容だけを載せ、推測で埋めません。当サイトはファンによる非公式のサイトで、株式会社タカラトミーとは関係ありません。「トミカ」は株式会社タカラトミーの登録商標です。"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"posts": [
+			{
+				"id": "post-number-system",
+				"slug": "number-system",
+				"status": "published",
+				"data": {
+					"title": "トミカの番号と入れ替わり:公式の新製品情報で読む",
+					"excerpt": "トミカはNo.1〜150の番号が決まっていて、新しい車が出ると同じ番号の車と入れ替わります。公式の新製品情報から、そのしくみを数字で確かめました。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k0",
+									"text": "トミカの通常品には番号がついています。タカラトミー公式の商品ラインナップでは、No.1〜120が通常のトミカ、No.121〜150が「ロングタイプ」として、別々のページにまとめられています。番号の数は決まっているので、新しい車が出ると、同じ番号のそれまでの車と入れ替わります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2",
+									"text": "毎月、何台くらい入れ替わるのか",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4",
+									"text": "当サイトの名簿は、公式の「新製品情報」の月別ページ(2020年1月〜2027年1月)から作っています。その中で、番号つきの通常のトミカとロングトミカの新車は199台でした。年ごとに数えると、2021年は30台、2022年は28台、2023年は28台、2024年は28台、2025年は28台です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ka",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7",
+									"href": "/monthly"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6",
+									"text": "月ごとの一覧は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8",
+									"text": "月別の新製品",
+									"marks": [
+										"k7"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9",
+									"text": "で見られます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kc",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kb",
+									"text": "公式に「入れ替わる車」が書かれている",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd",
+									"text": "公式の月別ページには、2022年12月分から、新しい車ごとに「入れ替わる車」が書かれています。たとえば2025年6月は、No.36 ホンダ アコードがNo.36 BMW i4と入れ替わり、No.80 プロパンガス配送車がNo.80 ジープ ラングラーと入れ替わり、No.144 スーパーアンビュランスがNo.144 日野プロフィア トレーラー/日産 コンテナと入れ替わりです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kj",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kg",
+									"href": "/number"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf",
+									"text": "この記録は、番号ごとのページ(",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kh",
+									"text": "番号ごとの移り変わり",
+									"marks": [
+										"kg"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ki",
+									"text": ")で、新しい順に並べています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kl",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kk",
+									"text": "同じ番号に何台も",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kn",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km",
+									"text": "2020年1月からの間に、いちばん多く新車が出た番号はNo.59・No.24・No.76で、それぞれ4台でした。反対に、いまの公式ラインナップ150台のうち56台は、2020年1月以降に新車が出ていない番号です。その番号の車は、公式の月別ページができる前に発売されたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kp",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ko",
+									"text": "このサイトで載せていないこと",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kr",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kq",
+									"text": "公式は、通常のトミカの絶版(生産終了)の日付を出していません。そのため当サイトでは「前の車がいつ絶版になったか」は書かず、「その番号に新しい車が入った月」だけを載せています。また、2019年以前の発売は、公式の月別ページがないため名簿に入っていません。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"beginner",
+						"number"
+					]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "このサイトについて",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kt",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ks",
+									"text": "「転がし継ぐ」は、トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿サイトです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kv",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ku",
+									"text": "名簿の出典",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kx",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kw",
+									"text": "名簿は、タカラトミー公式サイトの「トミカ 新製品情報」の月別ページ(takaratomy.co.jp/products/tomica/new/)に載っている商品から作っています。公式の月別ページは2020年1月分からあるので、名簿も2020年1月からです。いまの車は、公式の「商品ラインナップ」(No.1〜150)によります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kz",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ky",
+									"text": "発売月・発売日・価格(メーカー希望小売価格)・機能・入れ替わる車・初回特別仕様の注記は、どれも公式ページに書かれている内容です。発売日の変更があった商品は、変更後の月に入れています。区分(通常・ロング・プレミアムなど)は、公式ページの見出しをもとに当サイトでまとめたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k11",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k10",
+									"text": "2026-11-29時点の情報です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k13",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k12",
+									"text": "載せていないもの",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k15",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k14",
+									"text": "2019年以前に発売された商品の発売月と、絶版の日付は載せていません。公式で確かめられないためです。商品の写真も載せていません。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k17",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k16",
+									"text": "情報について",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k19",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k18",
+									"text": "誤りに気づいたら、ぜひ教えてください。当サイトはファンによる非公式のサイトで、株式会社タカラトミーとは関係ありません。「トミカ」は株式会社タカラトミーの登録商標です。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tomica-curation",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	// 2026-11-29 作成。D1「tomica-curation」・KV「tomica-curation-session」・R2「tomica-curation-media」
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tomica-curation",
+			"database_id": "1bdf8d5c-fade-4318-8b6a-ca697f888872",
+		},
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "1312aa2c890b496d8577f7198ad0fbf7",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "tomica-curation-media",
+		},
+	],
+	"routes": [{ "pattern": "tomica.napoblog.com", "custom_domain": true }],
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

@@ -1,0 +1,130 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadCatalogIndex, thisMonth, ymLabel } from "../../lib/catalog";
+
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const now = thisMonth();
+const byYear = new Map<string, Array<[string, number, number]>>();
+for (const m of [...index.months].reverse()) {
+	const y = m[0].slice(0, 4);
+	if (!byYear.has(y)) byYear.set(y, []);
+	byYear.get(y)!.push(m);
+}
+---
+
+<Base
+	title="トミカ 月別の新製品一覧(2020年1月〜)"
+	description={`トミカの新製品を発売月ごとに並べた一覧。${ymLabel(index.first)}から${ymLabel(index.last)}まで${index.total.toLocaleString("ja-JP")}件。番号・車名・価格・入れ替わる車を、タカラトミー公式の新製品情報で確かめています。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">New Releases by Month</p>
+			<h1 class="intro__title">月別の新製品</h1>
+			<p class="intro__lead">
+				タカラトミー公式の「新製品情報」に載った商品を、発売月ごとにまとめました。{ymLabel(index.first)}から{ymLabel(index.last)}まで、全{index.total.toLocaleString("ja-JP")}件です。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="月の一覧">
+		<div class="frame years">
+			{
+				[...byYear].map(([y, list]) => (
+					<div class="year">
+						<h2 class="year__title">{y}年</h2>
+						<ul class="months">
+							{list.map(([ym, n, reg]) => (
+								<li>
+									<a href={`/monthly/${ym}`} class:list={["month", { "month--future": ym > now, "month--now": ym === now }]}>
+										<span class="month__name">{Number(ym.slice(5))}月</span>
+										<span class="month__count">{n}件</span>
+										<span class="month__reg">{reg > 0 ? `通常・ロング ${reg}` : "通常の新車なし"}</span>
+										{ym > now && <span class="month__tag">発売予定</span>}
+										{ym === now && <span class="month__tag">今月</span>}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+			<p class="source">
+				出典:タカラトミー公式「トミカ 新製品情報」の月別ページ(takaratomy.co.jp/products/tomica/new/)。公式の月別ページは2020年1月分からあります。{index.updated}に取得した内容です。発売日の変更があった商品は、変更後の月に入れています。
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.years {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-8);
+	}
+
+	.year__title {
+		margin-bottom: var(--spacing-3);
+		font-size: var(--font-size-xl);
+	}
+
+	.months {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+		gap: var(--spacing-3);
+	}
+
+	.month {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		height: 100%;
+		padding: var(--spacing-3) var(--spacing-4);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.month:hover {
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.month--now {
+		outline: 2px solid var(--color-brand);
+	}
+
+	.month__name {
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+	}
+
+	.month__count {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+	}
+
+	.month__reg {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.month__tag {
+		align-self: flex-start;
+		margin-top: var(--spacing-1);
+		padding: 0 6px;
+		border-radius: var(--radius-full);
+		background: var(--color-fill);
+		font-size: var(--font-size-xs);
+	}
+
+	.source {
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>
