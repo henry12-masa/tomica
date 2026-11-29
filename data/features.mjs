@@ -133,6 +133,70 @@ const premYearMode = Object.entries(premiumSingle.reduce((acc, r) => {
 	return { y, price: Number(price), n, total: Object.values(c).reduce((x, v) => x + v, 0) };
 });
 
+const countBy = (list, f) => list.reduce((acc, r) => ((acc[f(r)] = (acc[f(r)] ?? 0) + 1), acc), {});
+const yearsOf = (list) => [...new Set(list.map((r) => r.ym.slice(0, 4)))].sort();
+const futureNote = (list) => list.some((r) => r.ym > NOW_YM) ? `${TODAY_JA}時点で公式に載っている発売予定の分も入っています。` : "";
+const itemLine = (r) => `${r.n}(${monthLink(r.ym, `${r.ym.slice(0, 4)}年${Number(r.ym.slice(5))}月`)}${r.ym > NOW_YM ? "発売予定" : ""}${r.price != null ? `、${priceJa(r)}` : ""})`;
+
+/** 年ごとの新車の記事(2020〜2024年)。2025・2026年は下に個別に書いている */
+function newCarsYear(year) {
+	const list = numbered.filter((r) => r.ym.startsWith(`${year}-`));
+	const hasRep = list.some((r) => r.replaces);
+	const changes = [...regSteps.slice(1).map((r) => ["通常のトミカ", r]), ...longSteps.slice(1).map((r) => ["ロングトミカ", r])].filter(([, r]) => r.ym.startsWith(`${year}-`));
+	const startNote = year === Number(first.slice(0, 4))
+		? `名簿のはじまりの${monthLink(first)}は、通常のトミカが${priceJa(regSteps[0])}、ロングトミカが${priceJa(longSteps[0])}です。` : "";
+	return feature(`new-cars-${year}`, `${year}年に出たトミカの新車(No.1〜150):全${list.length}台`,
+		`${year}年に発売された番号つきのトミカ${list.length}台を、発売月の順に並べました。タカラトミー公式の新製品情報に載ったとおりに書いています。`,
+		"history", ["number"], `
+${year}年に、番号つきのトミカ(No.1〜150)の新車は${list.length}台出ました。うちロングトミカ(No.121〜150)は${yearLongCount(year)}台です。タカラトミー公式の新製品情報に載った順に、月ごとに並べます。${hasRep ? `かっこの中は、公式ページに書かれている「入れ替わる車」です。${list.some((r) => !r.replaces) ? `公式に「入れ替わる車」が書かれるのは${ymJa(firstRep)}分からなので、それより前の月の車には書いていません。` : ""}` : `公式の月別ページに「入れ替わる車」が書かれるのは${ymJa(firstRep)}分からなので、この年の車の入れ替わりは書いていません。どの車と入れ替わったかは、番号ごとのページで前後の車を見てください。`}
+
+## 月ごとの新車
+
+${yearParagraphs(year)}
+
+## ${year}年のトミカの値段
+
+${startNote}${changes.length ? changes.map(([label, r]) => `${monthLink(r.ym)}発売の${r.n}から、${label}が${priceJa(r)}になりました。`).join("") : `${year}年は、通常のトミカとロングトミカの新車の値段は変わっていません。`}くわしくは[[post:price-history]]にまとめています。
+
+ほかの年の新車は、${[2020, 2021, 2022, 2023, 2024, 2025, 2026].filter((y) => y !== year).map((y) => `[[post:new-cars-${y}]]`).join("、")}で見られます。
+`);
+}
+
+// パトカー・消防車・救急車など(名前で分ける)
+const EMERGENCY = [
+	["パトロールカー", /パトロ.ルカー|パトカー|警察/],
+	["消防車・救急車・救助の車", /消防|救急|アンビュランス|はしご|救助|スクラムフォース/],
+	["海上保安庁・自衛隊", /海上保安|自衛隊/],
+];
+const emergencyOf = (n) => EMERGENCY.find(([, re]) => re.test(n))?.[0];
+const emergencyNew = numbered.filter((r) => emergencyOf(r.n));
+const emergencyNow = lineup.filter((l) => emergencyOf(l.n));
+
+// ドリームトミカ
+const dream = rows.filter((r) => r.g === "dream");
+const dreamNo = dream.filter((r) => /ドリームトミカ\s?No\.\s?\d+/i.test(r.n));
+const dreamSp = dream.filter((r) => /ドリームトミカ\s?SP\s/.test(r.n));
+const modePrice = (list) => {
+	const c = countBy(list.filter((r) => r.price != null && r.tax === "込"), (r) => r.price);
+	const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+	return top ? { price: Number(top[0]), n: top[1], total: Object.values(c).reduce((x, v) => x + v, 0) } : null;
+};
+
+// キャラクター
+const character = rows.filter((r) => r.g === "character");
+const charSeries = Object.entries(countBy(character, (r) => r.series)).sort((a, b) => b[1] - a[1]);
+
+// 販売店・モールのオリジナル(商品名に書かれた店の名前で分ける)
+const SHOPS = [
+	["イオン", /AEON|イオン/i], ["トミカショップ", /トミカショップ/], ["タカラトミーモール", /タカラトミーモール/], ["トイザらス", /トイザらス/],
+	["アピタ・ピアゴ", /アピタ|ピアゴ/], ["イトーヨーカドー・セブン&アイ", /イトーヨーカドー|セブン&アイ/], ["TCN", /^TCN/],
+	["スヌーピータウンショップ", /スヌーピータウン/], ["ヤマダデンキ", /ヤマダデンキ/], ["エディオン", /エディオン/], ["ジョーシン", /ジョーシン/],
+	["ローソン", /ローソン/], ["キデイランド", /キデイランド/], ["ドン・キホーテ", /ドン・キホーテ/],
+];
+const shop = rows.filter((r) => r.g === "shop");
+const shopOf = (r) => SHOPS.find(([, re]) => re.test(r.n))?.[0] ?? (/タカラトミーモール/.test(r.series) ? "タカラトミーモール" : "そのほか");
+const shopCount = Object.entries(countBy(shop, shopOf)).sort((a, b) => (a[0] === "そのほか") - (b[0] === "そのほか") || b[1] - a[1]);
+
 export const features = [
 	feature("number-system", "トミカの番号と入れ替わり:公式の新製品情報で読む",
 		"トミカはNo.1〜150の番号が決まっていて、新しい車が出ると同じ番号の車と入れ替わります。公式の新製品情報から、そのしくみを数字で確かめました。",
@@ -200,6 +264,8 @@ ${yearParagraphs(2025)}
 		: "通常のトミカの値段は変わっていません。"}
 
 各車の番号のページでは、2020年からその番号に入った車を順に見られます。
+
+ほかの年の新車は、${[2020, 2021, 2022, 2023, 2024, 2026].map((y) => `[[post:new-cars-${y}]]`).join("、")}で見られます。
 `),
 
 	feature("new-cars-2026", `2026年のトミカの新車(No.1〜150):全${yearCount(2026)}台`,
@@ -216,6 +282,8 @@ ${yearParagraphs(2026)}
 ${numbered.filter((r) => r.ym.startsWith("2026") && r.moved).map((r) => `${r.n}は、公式の新製品情報で発売日が変更され、${r.day ? `${Number(r.day.slice(5, 7))}月${Number(r.day.slice(8))}日` : ymJa(r.ym)}の発売になりました。`).join("\n\n") || "2026年の番号つきの新車で、発売日が変わったものはありません。"}
 
 新しい月の新車は、[[/monthly|月別の新製品]]に順に足していきます。
+
+これまでの年の新車は、${[2020, 2021, 2022, 2023, 2024, 2025].map((y) => `[[post:new-cars-${y}]]`).join("、")}で見られます。
 `),
 
 	feature("long-tomica", `ロングトミカ(No.121〜150)の新車:2020年から${longs.length}台`,
@@ -258,6 +326,110 @@ ${Object.entries(premiumByYear).map(([y, n]) => `${y}年は${n}件`).join("、")
 ## 名簿で見る
 
 すべての商品は、[[/catalog/premium|トミカプレミアムの名簿]]で年ごとに見られます。商品ごとに公式の新製品情報へのリンクもつけています。
+`),
+
+	...[2024, 2023, 2022, 2021, 2020].map(newCarsYear),
+
+	feature("emergency-vehicles", `パトカー・消防車・救急車のトミカ(No.1〜150):いまの${emergencyNow.length}台と2020年からの新車${emergencyNew.length}台`,
+		"いまの公式ラインナップに入っているパトカー・消防車・救急車などのトミカと、2020年から出た新車を、公式の商品名のとおりに並べました。",
+		"guide", ["beginner", "number"], `
+パトカーや消防車は、トミカの中でも人気のある車です。ここでは、タカラトミー公式の商品ラインナップ(No.1〜150)と新製品情報から、商品名に「パトロールカー」「消防」「救急」「救助」「はしご」「海上保安庁」「自衛隊」などが入っている車を集めました。分け方は商品名による当サイトのもので、公式の分類ではありません。
+
+## いまのラインナップにある車(${emergencyNow.length}台)
+
+${EMERGENCY.map(([label]) => {
+	const ls = emergencyNow.filter((l) => emergencyOf(l.n) === label);
+	return ls.length ? `${label}(${ls.length}台):${ls.map((l) => `${numLink(l.no)} ${l.n.replace(/^No\.\d+\s*/, "")}`).join("、")}` : "";
+}).filter(Boolean).join("\n\n")}
+
+これは${TODAY_JA}時点の公式の商品ラインナップによります。番号の車は新車が出ると入れ替わるので、買うときは公式のページでも確かめてください。
+
+## 2020年から出た新車(${emergencyNew.length}台)
+
+${EMERGENCY.map(([label]) => {
+	const rs = emergencyNew.filter((r) => emergencyOf(r.n) === label);
+	return rs.length ? `${label}(${rs.length}台):${rs.map((r) => `${numLink(r.no)} ${r.n.replace(/^No\.\d+\s*/, "")}(${monthLink(r.ym)}${r.ym > NOW_YM ? "発売予定" : ""})`).join("、")}` : "";
+}).filter(Boolean).join("\n\n")}
+
+当サイトの名簿(公式の新製品情報、${ymJa(first)}〜${ymJa(last)}、発売予定の分を含む)にある番号つきの新車${numbered.length}台のうちの${emergencyNew.length}台です。
+
+## もっとくわしく
+
+番号のページでは、その番号に入った車を2020年から順に見られます。ほかの番号は[[/number|番号ごとの移り変わり]]から探せます。トミカの番号のしくみは[[post:number-system]]にまとめています。
+`),
+
+	feature("dream-tomica", `ドリームトミカの新製品:2020年から${dream.length}件`,
+		"アニメやキャラクターの乗り物をトミカにしたドリームトミカ。2020年から公式の新製品情報に載った商品を、年ごとに数えました。",
+		"guide", ["beginner"], `
+ドリームトミカは、アニメやキャラクター、お菓子などの乗り物をトミカの大きさにしたシリーズです。当サイトの区分「ドリームトミカ」には、タカラトミー公式の新製品情報で「ドリームトミカ」の見出しに載った商品と、「トミカシリーズ」の見出しの下に載ったドリームトミカをまとめています。「ディズニートミカ」の見出しに載ったディズニーのドリームトミカは[[post:character-tomica]]に、販売店のオリジナルのドリームトミカは[[post:shop-original]]に入れています。
+
+## 年ごとの件数
+
+${Object.entries(countBy(dream, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}年は${n}件`).join("、")}で、合わせて${dream.length}件です。${futureNote(dream)}
+
+## 番号つきと「SP」
+
+ドリームトミカには、通常のトミカと同じように番号がついたもの(例:ドリームトミカ No.160 トムとジェリー)と、商品名に「SP」がつくものがあります。名簿の${dream.length}件のうち、商品名に番号があるものは${dreamNo.length}件、「SP」がつくものは${dreamSp.length}件です。
+
+## 値段
+
+年ごとにいちばん多かった値段(税込み)は、${yearsOf(dream).map((y) => [y, modePrice(dream.filter((r) => r.ym.startsWith(y)))]).filter(([, m]) => m).map(([y, m]) => `${y}年は${yen(m.price)}(${m.total}件中${m.n}件)`).join("、")}です。2020年の初めの商品は税抜きの書き方なので、この数には入れていません。光る・鳴る仕掛けの商品や、セット品は高くなります。
+
+## ${NOW_YM.slice(0, 4)}年の新製品
+
+${dream.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("、")}
+
+すべての商品は[[/catalog/dream|ドリームトミカの名簿]]で年ごとに見られます。
+`),
+
+	feature("character-tomica", `ディズニー・カーズ・トーマスなどのキャラクタートミカ:新製品${character.length}件`,
+		"ディズニートミカ、カーズ トミカ、トーマストミカ、プロ野球トミカなど、キャラクターのトミカのシリーズごとの件数を、公式の新製品情報で数えました。",
+		"guide", ["beginner"], `
+当サイトの区分「キャラクター」には、タカラトミー公式の新製品情報で、ディズニーやカーズ、きかんしゃトーマス、鬼滅の刃、プロ野球などのシリーズの見出しに載った商品をまとめています。アニメやキャラクターの乗り物でも、見出しが「ドリームトミカ」のものは[[post:dream-tomica]]の区分に入れています。
+
+## シリーズごとの件数
+
+${charSeries.map(([s, n]) => `${s}が${n}件`).join("、")}です(合わせて${character.length}件)。${futureNote(character)}名簿のはじまりの${first.slice(0, 4)}年には、これらの見出しの商品は載っていません。${yearsOf(character)[0]}年からです。
+
+## 年ごとの移り変わり
+
+${charSeries.filter(([, n]) => n >= 10).map(([s]) => {
+	const c = countBy(character.filter((r) => r.series === s), (r) => r.ym.slice(0, 4));
+	return `${s}:${Object.entries(c).map(([y, n]) => `${y}年${n}件`).join("、")}`;
+}).join("\n\n")}
+
+公式の見出しは年によって変わることがあり、たとえばディズニーの商品は、2022年までは「ディズニーモータース」、2023年からは「ディズニートミカ」の見出しで載っています。
+
+## ${NOW_YM.slice(0, 4)}年の新製品
+
+${charSeries.map(([s]) => {
+	const rs = character.filter((r) => r.series === s && r.ym.startsWith(NOW_YM.slice(0, 4)));
+	return rs.length ? `${s}(${rs.length}件):${rs.map(itemLine).join("、")}` : "";
+}).filter(Boolean).join("\n\n")}
+
+すべての商品は[[/catalog/character|キャラクターの名簿]]で年ごとに見られます。
+`),
+
+	feature("shop-original", `販売店・モールのオリジナルトミカ:2020年から${shop.length}件`,
+		"イオン、トイザらス、トミカショップ、タカラトミーモールなど、お店でしか買えないオリジナルトミカ。公式の新製品情報に載った商品を、お店ごとに数えました。",
+		"guide", ["beginner"], `
+タカラトミー公式の新製品情報には、ふつうのお店で売るトミカのほかに、決まったお店やタカラトミーモールだけで売る「オリジナル」のトミカも載っています。当サイトの区分「販売店・モールのオリジナル」は、見出しが「販売店オリジナルトミカ」「タカラトミーモールオリジナル」などの商品です。
+
+## お店ごとの件数
+
+商品名に書かれたお店の名前で分けると、${shopCount.map(([s, n]) => `${s}が${n}件`).join("、")}です(合わせて${shop.length}件)。「そのほか」は、商品名にお店の名前が書かれていないものです。${futureNote(shop)}
+
+## 年ごとの件数
+
+${Object.entries(countBy(shop, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}年は${n}件`).join("、")}です。
+
+## 買うときの注意
+
+オリジナルのトミカは、そのお店やモールでしか売られません。そのため当サイトでは、この区分の商品にはAmazonの検索リンクをつけていません。発売日や買える数は、お店ごとに決まっていることがあります。公式の新製品情報や、お店のお知らせで確かめてください。
+
+## 名簿で見る
+
+すべての商品は[[/catalog/shop|販売店・モールのオリジナルの名簿]]で年ごとに見られます。
 `),
 ];
 
