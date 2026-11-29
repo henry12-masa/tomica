@@ -197,6 +197,76 @@ const shop = rows.filter((r) => r.g === "shop");
 const shopOf = (r) => SHOPS.find(([, re]) => re.test(r.n))?.[0] ?? (/タカラトミーモール/.test(r.series) ? "タカラトミーモール" : "そのほか");
 const shopCount = Object.entries(countBy(shop, shopOf)).sort((a, b) => (a[0] === "そのほか") - (b[0] === "そのほか") || b[1] - a[1]);
 
+// ---- 2026-11-30 追加分(名前で分ける特集は、どれも当サイトの分け方)
+const noName = (n) => n.replace(/^No\.\d+\s*/, "");
+const nowLine = (l) => `${numLink(l.no)} ${noName(l.n)}`;
+const newLine = (r) => `${numLink(r.no)} ${noName(r.n)}(${monthLink(r.ym)}${r.ym > NOW_YM ? "発売予定" : ""})`;
+/** [ラベル, 正規表現] の表で分けて、ラベルごとの段落にする */
+const groupParas = (table, list, of, line) => table.map(([label]) => {
+	const xs = list.filter((x) => of(x.n, x) === label);
+	return xs.length ? `${label}(${xs.length}台):${xs.map(line).join("、")}` : "";
+}).filter(Boolean).join("\n\n");
+const tableOf = (table) => (n) => table.find(([, re]) => re.test(n))?.[0];
+
+// 国産メーカー(商品名にメーカー名が入っている車だけ)
+const MAKERS_JP = [
+	["トヨタ", /トヨタ/], ["レクサス", /レクサス/], ["日産", /日産|NISSAN/], ["ホンダ", /ホンダ|Honda/], ["マツダ", /マツダ/],
+	["スバル", /スバル|SUBARU/], ["スズキ", /スズキ/], ["ダイハツ", /ダイハツ/], ["三菱", /三菱(?!ふそう)/], ["光岡", /光岡/],
+	["いすゞ", /いすゞ/], ["日野", /日野/], ["UDトラックス", /UDトラックス/], ["三菱ふそう", /三菱ふそう/],
+];
+// 日野のトレーラーに日産のコンテナを積んだ車のように、2社の名前が入る車は、商品名で先に出てくる会社に入れる
+const makerJp = (n) => MAKERS_JP.map(([label, re]) => [label, noName(n).search(re)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0]?.[0];
+const MAKERS_INT = [
+	["フェラーリ", /フェラーリ/], ["ランボルギーニ", /ランボルギーニ/], ["メルセデス", /メルセデス/], ["BMW", /BMW/], ["アウディ", /アウディ/],
+	["ポルシェ", /ポルシェ/], ["アストンマーティン", /アストンマーティン/], ["ブガッティ", /ブガッティ/], ["ロータス", /ロータス/], ["ミニ", /ミニクーパー|MINI/],
+	["フィアット", /フィアット/], ["ボルボ", /ボルボ/], ["ジープ", /ジープ/], ["フォード", /フォード/], ["シボレー", /シボレー/], ["ハマー", /ハマー/], ["テスラ", /テスラ/],
+];
+const makerInt = tableOf(MAKERS_INT);
+const rank = (list, of) => Object.entries(countBy(list.filter((x) => of(x.n)), (x) => of(x.n))).sort((a, b) => b[1] - a[1]);
+
+// 乗り物の種類
+const RIDES = [
+	["バス", /(?<!キャン)バス|エルガ|ポンチョ|シターロ|コースター/],
+	["電車・きかんしゃ", /電車|江ノ電|電鉄|きかんしゃ/],
+	["ヘリコプター・飛行機", /ヘリ|スーパーピューマ|ジェット/],
+	["船", /巡視船/],
+	["バイク", /白バイ|ハンターカブ|スーパーカブ|CB1000F|KATANA|二輪/],
+];
+const rideOf = (n) => /輸送車|搬送車/.test(n) ? undefined : tableOf(RIDES)(n);
+const WORK = [
+	["建設機械・農業機械・フォークリフト", /日立建機|コマツ|コベルコ|ショベル|ブルドーザ|(?<!カ)ローラ|クレーン|リジッドダンプ|ロックドリル|ボルティンガー|ヤンマー|トラクター|ジェネオ|アスタコ/],
+	["トラック・トレーラー", /トラック|トレーラ|ダンプカー|ミキサー|タンクローリー|運搬車|輸送車|搬送車|キャリアカー|配送|集配|郵便車|清掃車|散水車|ポンプ車|レッカー|標識車|軌陸車|点検車|散布車|スーパーグレート|プロフィア|ギガ|エルフ/],
+];
+const workOf = (n) => emergencyOf(n) || rideOf(n) ? undefined : tableOf(WORK)(n);
+
+// トミカワールド・ギフトセット
+const world = rows.filter((r) => r.g === "world");
+const WORLD_KIND = [
+	["トミカ・プラレールブロック、プラレールパッド", /プラレール(ブロック|パッド)/],
+	["ギフトセット", /ギフト|セット/],
+	["トミカワールド(タウン・道路・駐車場など)", /./],
+];
+const worldKind = (r) => WORLD_KIND.find(([, re]) => re.test(`${r.series}`))?.[0];
+
+// ジョブレイバーなど、変形・合体するシリーズ
+const ROBOTS = [["ジョブレイバー", /ジョブレイバー/], ["アースグランナー", /アースグランナー/], ["クロスレスキュー", /クロスレスキュー/]];
+const robotOf = tableOf(ROBOTS);
+const robots = rows.filter((r) => robotOf(r.n) || robotOf(r.series));
+const robotKind = (r) => robotOf(r.n) ?? robotOf(r.series);
+
+// 年末の福トミカと、元日発売の販売店オリジナル
+const fuku = rows.filter((r) => /^\S*福\S*トミカ$/.test(r.n));
+const fukuGap = [];
+for (let y = Number(first.slice(0, 4)); y < Number(NOW_YM.slice(0, 4)); y++) if (!fuku.some((r) => r.ym.startsWith(String(y)))) fukuGap.push(y);
+const newYear = rows.filter((r) => r.g === "shop" && /-01-01$/.test(r.day));
+const newYearShop = (r) => SHOPS.find(([, re]) => re.test(r.n))?.[0] ?? "そのほか";
+
+// 周年記念
+const ANNIV = [["トミカ50周年", /50周年/], ["トミカ55周年", /55周年/], ["タカラトミー創業100周年", /100周年|チャンピオンレーサー/]];
+// ハローキティ50周年のように、トミカ以外の周年の商品は入れない
+const annivOf = (r) => /ハローキティ\d+周年/.test(r.n) ? undefined : ANNIV.find(([, re]) => re.test(`${r.n} ${r.series}`))?.[0];
+const anniv = rows.filter(annivOf);
+
 export const features = [
 	feature("number-system", "トミカの番号と入れ替わり:公式の新製品情報で読む",
 		"トミカはNo.1〜150の番号が決まっていて、新しい車が出ると同じ番号の車と入れ替わります。公式の新製品情報から、そのしくみを数字で確かめました。",
@@ -430,6 +500,174 @@ ${Object.entries(countBy(shop, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}�
 ## 名簿で見る
 
 すべての商品は[[/catalog/shop|販売店・モールのオリジナルの名簿]]で年ごとに見られます。
+`),
+	feature("makers-japan", `メーカー別に見るトミカ:トヨタ・日産・ホンダなど国産車`,
+		"いまの公式ラインナップと2020年からの新車を、商品名に入っているメーカーの名前で分けて数えました。トヨタ、日産、ホンダのほか、トラックのいすゞや日野も入っています。",
+		"guide", ["beginner", "number"], `
+トミカの番号つきの車(No.1〜150)には、乗用車からトラック、バスまで、いろいろなメーカーの車があります。ここでは、タカラトミー公式の商品名に「トヨタ」「日産」「ホンダ」などのメーカーの名前が入っている車を、メーカーごとに数えました。分け方は商品名による当サイトのもので、公式の分類ではありません。
+
+商品名にメーカーの名前が書かれていない車(たとえば「${noName(lineup.find((l) => /GR スープラ/.test(l.n))?.n ?? "GR スープラ GT4 EVO")}」)は、数に入れていません。2社の名前が入る車は、商品名で先に出てくる会社に入れています。「三菱」には三菱ふそうのトラックを入れず、「三菱ふそう」として別に数えています。
+
+## いまのラインナップ(${TODAY_JA}時点)
+
+国産メーカーの名前が入っている車は、150台のうち${lineup.filter((l) => makerJp(l.n)).length}台です。多い順に、${rank(lineup, makerJp).map(([k, n]) => `${k}${n}台`).join("、")}です。
+
+${groupParas(MAKERS_JP, lineup, makerJp, nowLine)}
+
+## 2020年からの新車
+
+当サイトの名簿(公式の新製品情報、${ymJa(first)}〜${ymJa(last)}、発売予定の分を含む)にある番号つきの新車${numbered.length}台のうち、${numbered.filter((r) => makerJp(r.n)).length}台に国産メーカーの名前が入っています。多い順に、${rank(numbered, makerJp).map(([k, n]) => `${k}${n}台`).join("、")}です。
+
+年ごとの上位3つは、${yearsOf(numbered).map((y) => {
+	const top3 = rank(numbered.filter((r) => r.ym.startsWith(y)), makerJp).slice(0, 3);
+	return `${y}年${y > NOW_YM.slice(0, 4) ? "(発売予定の分)" : ""}が${top3.map(([k, n]) => `${k}${n}台`).join("・")}`;
+}).join("、")}です。
+
+外国のメーカーの車は[[post:makers-import]]にまとめています。番号ごとの移り変わりは[[/number|番号ごとの移り変わり]]で見られます。
+`),
+
+	feature("makers-import", `外国車のトミカ:フェラーリ・ランボルギーニ・メルセデスなど`,
+		"いまの公式ラインナップと2020年からの新車のうち、商品名に外国のメーカーやブランドの名前が入っている車を集めました。",
+		"guide", ["beginner", "number"], `
+トミカの番号つきの車(No.1〜150)には、外国の車もあります。ここでは、タカラトミー公式の商品名に「フェラーリ」「ランボルギーニ」「メルセデス」「BMW」などの名前が入っている車を集めました。分け方は商品名による当サイトのもので、公式の分類ではありません。商品名にメーカーの名前がない車は入れていません。
+
+## いまのラインナップ(${TODAY_JA}時点)
+
+${lineup.filter((l) => makerInt(l.n)).length}台です。多い順に、${rank(lineup, makerInt).map(([k, n]) => `${k}${n}台`).join("、")}です。
+
+${groupParas(MAKERS_INT, lineup, makerInt, nowLine)}
+
+## 2020年からの新車
+
+当サイトの名簿(公式の新製品情報、${ymJa(first)}〜${ymJa(last)}、発売予定の分を含む)にある番号つきの新車${numbered.length}台のうち、${numbered.filter((r) => makerInt(r.n)).length}台です。多い順に、${rank(numbered, makerInt).map(([k, n]) => `${k}${n}台`).join("、")}です。
+
+${groupParas(MAKERS_INT, numbered, makerInt, newLine)}
+
+国産メーカーの車は[[post:makers-japan]]にまとめています。
+`),
+
+	feature("working-vehicles", `はたらく車のトミカ:建設機械とトラック・トレーラー`,
+		"ショベルカーやクレーン、ダンプ、トレーラーなど、はたらく車のトミカを、いまの公式ラインナップと2020年からの新車で集めました。",
+		"guide", ["beginner", "number"], `
+トミカには、工事現場や物流で使われる「はたらく車」がたくさんあります。ここでは、タカラトミー公式の商品名から、建設機械と、トラック・トレーラーの車を集めました。パトカーや消防車、救急車は[[post:emergency-vehicles]]に、バスや電車は[[post:rides-other]]に分けています。分け方は商品名による当サイトのもので、公式の分類ではありません。
+
+## いまのラインナップ(${TODAY_JA}時点)
+
+${groupParas(WORK, lineup, workOf, nowLine)}
+
+建設機械は、日立建機やコマツ、コベルコなど、実際のメーカーの名前と型式が商品名に入っているものが多くあります。
+
+## 2020年からの新車
+
+当サイトの名簿(公式の新製品情報、${ymJa(first)}〜${ymJa(last)}、発売予定の分を含む)の番号つきの新車${numbered.length}台のうち、${numbered.filter((r) => workOf(r.n)).length}台です。
+
+${groupParas(WORK, numbered, workOf, newLine)}
+
+ロングトミカ(No.121〜150)には、トレーラーや大きな建設機械が多く入ります。くわしくは[[post:long-tomica]]にまとめています。
+`),
+
+	feature("rides-other", `バス・電車・ヘリコプター・船・バイクのトミカ`,
+		"トミカは車だけではありません。バスや電車、ヘリコプター、船、バイクのトミカを、いまの公式ラインナップと2020年からの新車で集めました。",
+		"guide", ["beginner", "number"], `
+トミカの番号つきの商品(No.1〜150)には、乗用車やトラックのほかに、バスや電車、ヘリコプター、船、バイクもあります。ここでは、タカラトミー公式の商品名から、それらを集めました。分け方は商品名による当サイトのもので、公式の分類ではありません。トラックに積まれた新幹線のように、運ぶ車の商品は[[post:working-vehicles]]のほうに入れています。
+
+## いまのラインナップ(${TODAY_JA}時点)
+
+${groupParas(RIDES, lineup, rideOf, nowLine)}
+
+## 2020年からの新車
+
+当サイトの名簿(公式の新製品情報、${ymJa(first)}〜${ymJa(last)}、発売予定の分を含む)の番号つきの新車${numbered.length}台のうち、${numbered.filter((r) => rideOf(r.n)).length}台です。
+
+${groupParas(RIDES, numbered, rideOf, newLine)}
+
+ヘリコプターや船には、海上保安庁の機体もあります。パトカーや消防車などは[[post:emergency-vehicles]]にまとめています。
+`),
+
+	feature("tomica-world", `トミカワールド・ギフトセット・プラレールブロック:2020年から${world.length}件`,
+		"トミカを走らせて遊ぶトミカタウンやトミカビークルタウン、何台かが入ったギフトセットなど、車1台ではない商品を、公式の新製品情報で数えました。",
+		"guide", ["beginner"], `
+トミカには、車1台の商品のほかに、町や道路、駐車場をつくって遊ぶ「トミカワールド」や、何台かのトミカが入った「ギフトセット」があります。当サイトの区分「トミカワールド・ギフトセット」には、タカラトミー公式の新製品情報で「トミカワールド」「ギフトセット」「トミカ・プラレールブロック」などの見出しに載った商品をまとめています。
+
+## 種類ごとの件数
+
+公式の見出しで分けると、${WORLD_KIND.map(([k]) => [k, world.filter((r) => worldKind(r) === k).length]).filter(([, n]) => n).map(([k, n]) => `${k}が${n}件`).join("、")}です(合わせて${world.length}件)。${futureNote(world)}
+
+## 年ごとの件数
+
+${Object.entries(countBy(world, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}年は${n}件`).join("、")}です。
+
+## 商品名に多い言葉
+
+商品名に「トミカタウン」が入るものは${world.filter((r) => /トミカタウン/.test(r.n)).length}件、「トミカビークルタウン」が入るものは${world.filter((r) => /ビークルタウン/.test(r.n)).length}件、「トミカ付き」などトミカが付くと書かれたものは${world.filter((r) => /トミカ(\d台)?付き|トミカ、/.test(r.n)).length}件です。トミカが付いていない商品もあるので、買うときは公式の商品ページで中身を確かめてください。
+
+## ${NOW_YM.slice(0, 4)}年の新製品
+
+${world.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("、")}
+
+すべての商品は[[/catalog/world|トミカワールド・ギフトセットの名簿]]で年ごとに見られます。
+`),
+
+	feature("transforming-series", `ジョブレイバー・アースグランナー・クロスレスキュー:変形・合体するトミカ${robots.length}件`,
+		"トミカがロボットに変形する「トミカ ジョブレイバー」や、合体する「アースグランナー」「クロスレスキュー」の新製品を、公式の新製品情報で数えました。",
+		"guide", ["beginner"], `
+トミカには、車がロボットに変形したり、何台かで合体したりするシリーズがあります。ここでは、タカラトミー公式の新製品情報で、商品名か見出しに「ジョブレイバー」「アースグランナー」「クロスレスキュー」が入っている商品を集めました。
+
+## シリーズごとの件数
+
+${ROBOTS.map(([k]) => {
+	const rs = robots.filter((r) => robotKind(r) === k);
+	return `${k}:${rs.length}件(${Object.entries(countBy(rs, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}年${n}件`).join("、")})`;
+}).join("\n\n")}
+
+${futureNote(robots)}名簿は${ymJa(first)}からなので、それより前に出た商品は入っていません。
+
+## ジョブレイバーのもとになった車
+
+ジョブレイバーの商品名には、もとになったトミカの車の名前が入っているものがあります。たとえば${robots.filter((r) => robotKind(r) === "ジョブレイバー").slice(0, 3).map((r) => `「${r.n}」`).join("、")}です。
+
+## ${NOW_YM.slice(0, 4)}年の新製品
+
+${robots.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("、")}
+
+これらの商品は、[[/catalog/other|そのほかの名簿]]で年ごとに見られます。
+`),
+
+	feature("new-year-tomica", `お正月のトミカ:年末の「福」のトミカと元日発売の販売店オリジナル`,
+		"毎年の年末に出る万福トミカ・福ものトミカなどと、1月1日に発売される販売店オリジナルのトミカを、公式の新製品情報で年ごとに並べました。",
+		"history", ["beginner"], `
+トミカには、お正月に合わせた商品があります。ここでは、タカラトミー公式の新製品情報から、年末に出る「福」の字がつくトミカと、1月1日発売の販売店オリジナルのトミカを集めました。
+
+## 年末の「福」のトミカ
+
+商品名に「福」の字が入るトミカは、名簿に${fuku.length}件あります。${fuku.map((r) => `${r.ym.slice(0, 4)}年は${monthLink(r.ym, `${Number(r.ym.slice(5))}月`)}${r.day ? `${Number(r.day.slice(8))}日` : ""}${r.ym > NOW_YM ? "発売予定" : "発売"}の${r.n}(${priceJa(r)})`).join("、")}です。${fukuGap.length ? `${fukuGap.map((y) => `${y}年`).join("・")}には、名簿に「福」の字のトミカはありません。` : ""}
+
+## 1月1日に発売される販売店オリジナル
+
+公式の新製品情報で発売日が1月1日の販売店オリジナルは、${newYear.length}件です。どの年も、イオン・イトーヨーカドー・トイザらスなどのお店ごとに1台ずつです。
+
+${yearsOf(newYear).map((y) => `${y}年:${newYear.filter((r) => r.ym.startsWith(y)).map((r) => `${r.n}(${priceJa(r)})`).join("、")}`).join("\n\n")}
+
+イオンの商品名にある「NO.48」「NO.53」などの番号は、通常のトミカ(No.1〜120)の同じ番号の車とは別のものです。
+
+## 買うときの注意
+
+販売店オリジナルは、そのお店でしか売られません。発売日や買える数はお店ごとに決まっていることがあるので、お店のお知らせで確かめてください。ほかの販売店オリジナルは[[post:shop-original]]にまとめています。
+`),
+
+	feature("anniversary-tomica", `トミカの周年記念の商品:50周年・55周年・タカラトミー創業100周年`,
+		"トミカ50周年(2020年)と55周年(2025年)、タカラトミー創業100周年(2024年)の記念の商品を、公式の新製品情報から集めました。",
+		"history", ["beginner"], `
+トミカは2020年に50周年、2025年に55周年をむかえました。ここでは、タカラトミー公式の新製品情報で、商品名か見出しに「50周年」「55周年」「100周年」が入っている商品を集めました(ハローキティの50周年の商品は入れていません)。55周年には、その年の見出しに載ったトミカプレミアム10周年の復刻商品も入っています。タカラトミー創業100周年の見出しに載ったチャンピオンレーサートミカも入れています。
+
+${ANNIV.map(([k]) => {
+	const rs = anniv.filter((r) => annivOf(r) === k);
+	return rs.length ? `## ${k}(${rs.length}件)\n\n${rs.map(itemLine).join("、")}` : "";
+}).filter(Boolean).join("\n\n")}
+
+## 読むときの注意
+
+ここに入れたのは、商品名か公式の見出しに周年の言葉がある商品だけです。記念の仕掛けがあっても、商品名に書かれていないものは入っていません。
 `),
 ];
 
