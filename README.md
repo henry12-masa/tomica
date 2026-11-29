@@ -56,7 +56,7 @@ npx astro dev --port 4410
 
 - (済 2026-11-29)D1「tomica-curation」・KV「tomica-curation-session」・R2「tomica-curation-media」を作成し、`wrangler.jsonc` に記入。`EMDASH_ENCRYPTION_KEY` は wrangler secret に登録済み(控えは .dev.vars、git に入れない)。`wrangler deploy --dry-run` で確認済み
 - (済 2026-11-29)`npm run deploy` で公開。管理者作成済み、trigram検索を posts・pages で有効化、Search Console に URLプレフィックスで登録(自動確認)、sitemap.xml 成功・sitemap-catalog.xml(247件)送信済み
-- デプロイは今のところ手動(`npm run deploy`)。git・GitHub の自動デプロイ、火・金の定期更新への追加はまだ
+- (済 2026-11-29)GitHub henry12-masa/tomica の main への push で Cloudflare Workers Builds が自動デプロイ(ビルド `npm run build`、デプロイ `npx wrangler deploy`、プレビューのビルドは無効)。火・金の curation-sites-update に追加済み
 - Amazonの専用トラッキングID(`src/lib/amazon.ts`)、AdSenseの専用ユニット(`src/lib/ads.ts`)を差し替える
 - サイト名が決まったら「転がし継ぐ」を置き換える(`grep -r 転がし継ぐ`)
 
