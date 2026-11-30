@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import { loadCatalogIndex, loadNumbers, officialUrl, releaseLabel } from "../../lib/catalog";
 import { amazonSearchUrl, cleanName } from "../../lib/amazon";
+import RelatedFeatures from "../../components/RelatedFeatures.astro";
+import { featuresForCars } from "../../lib/themes.mjs";
 
 const no = Number(Astro.params.no);
 if (!Number.isInteger(no) || no < 1 || no > 150 || String(no) !== Astro.params.no) return Astro.rewrite("/404");
@@ -14,6 +16,8 @@ const entry = numbers.find((x) => x.no === no)!;
 const history = [...entry.history].reverse();
 const curName = entry.current?.n.replace(/^No\.\d+\s*/, "") ?? "";
 const long = no >= 121;
+// いまの車と2020年からの車の名前・発売年から、関連する特集を出す
+const related = featuresForCars([...(entry.current ? [{ n: entry.current.n }] : []), ...entry.history], no);
 const lineupPage = no <= 20 ? "" : (() => {
 	const from = Math.floor((no - 1) / 20) * 20 + 1;
 	return no >= 141 ? "141-150.htm" : `${String(from).padStart(3, "0")}-${String(from + 19).padStart(3, "0")}.htm`;
@@ -78,6 +82,7 @@ const lineupUrl = `https://www.takaratomy.co.jp/products/tomica/lineup/regular/$
 					<p class="muted">2020年1月以降、No.{no}の新車は出ていません。いまの車はそれより前に発売されたものです(公式の月別ページは2020年1月からのため、発売月は載せていません)。</p>
 				)
 			}
+			<RelatedFeatures items={related} />
 			<AdUnit kind="article" />
 			<p class="source">
 				出典:タカラトミー公式「商品ラインナップ」と「新製品情報」の月別ページ({index.updated}取得)。「この車と入れ替わり」は公式ページに書かれている車で、公式に記載があるのは2022年12月分からです。公式は絶版の日付を出していないため、前の車の絶版日は載せていません。

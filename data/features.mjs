@@ -5,6 +5,7 @@
 //   [[/path|表示する文字]]  サイト内のページへのリンク(/monthly/2026-11、/number/85 など)
 // 数字は名簿(data/catalog/roster.mjs)から計算して入れる。名簿で確かめられないことは書かない。
 import { loadRoster, loadLineup } from "./catalog/roster.mjs";
+import { noName, EMERGENCY, emergencyOf, MAKERS_JP, makerJp, MAKERS_INT, makerInt, RIDES, rideOf, WORK, workOf } from "../src/lib/themes.mjs";
 
 let keyCounter = 0;
 const postLinks = [];
@@ -169,13 +170,6 @@ ${startNote}${changes.length ? changes.map(([label, r]) => `${monthLink(r.ym)}�
 `);
 }
 
-// パトカー・消防車・救急車など(名前で分ける)
-const EMERGENCY = [
-	["パトロールカー", /パトロ.ルカー|パトカー|警察/],
-	["消防車・救急車・救助の車", /消防|救急|アンビュランス|はしご|救助|スクラムフォース/],
-	["海上保安庁・自衛隊", /海上保安|自衛隊/],
-];
-const emergencyOf = (n) => EMERGENCY.find(([, re]) => re.test(n))?.[0];
 const emergencyNew = numbered.filter((r) => emergencyOf(r.n));
 const emergencyNow = lineup.filter((l) => emergencyOf(l.n));
 
@@ -205,7 +199,6 @@ const shopOf = (r) => SHOPS.find(([, re]) => re.test(r.n))?.[0] ?? (/タカラ�
 const shopCount = Object.entries(countBy(shop, shopOf)).sort((a, b) => (a[0] === "そのほか") - (b[0] === "そのほか") || b[1] - a[1]);
 
 // ---- 2026-11-30 追加分(名前で分ける特集は、どれも当サイトの分け方)
-const noName = (n) => n.replace(/^No\.\d+\s*/, "");
 const nowLine = (l) => `${numLink(l.no)} ${noName(l.n)}`;
 const newLine = (r) => `${numLink(r.no)} ${noName(r.n)}(${monthLink(r.ym)}${r.ym > NOW_YM ? "発売予定" : ""})`;
 /** [ラベル, 正規表現] の表で分けて、ラベルごとの段落にする */
@@ -215,36 +208,7 @@ const groupParas = (table, list, of, line) => table.map(([label]) => {
 }).filter(Boolean).join("\n\n");
 const tableOf = (table) => (n) => table.find(([, re]) => re.test(n))?.[0];
 
-// 国産メーカー(商品名にメーカー名が入っている車だけ)
-const MAKERS_JP = [
-	["トヨタ", /トヨタ/], ["レクサス", /レクサス/], ["日産", /日産|NISSAN/], ["ホンダ", /ホンダ|Honda/], ["マツダ", /マツダ/],
-	["スバル", /スバル|SUBARU/], ["スズキ", /スズキ/], ["ダイハツ", /ダイハツ/], ["三菱", /三菱(?!ふそう)/], ["光岡", /光岡/],
-	["いすゞ", /いすゞ/], ["日野", /日野/], ["UDトラックス", /UDトラックス/], ["三菱ふそう", /三菱ふそう/],
-];
-// 日野のトレーラーに日産のコンテナを積んだ車のように、2社の名前が入る車は、商品名で先に出てくる会社に入れる
-const makerJp = (n) => MAKERS_JP.map(([label, re]) => [label, noName(n).search(re)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0]?.[0];
-const MAKERS_INT = [
-	["フェラーリ", /フェラーリ/], ["ランボルギーニ", /ランボルギーニ/], ["メルセデス", /メルセデス/], ["BMW", /BMW/], ["アウディ", /アウディ/],
-	["ポルシェ", /ポルシェ/], ["アストンマーティン", /アストンマーティン/], ["ブガッティ", /ブガッティ/], ["ロータス", /ロータス/], ["ミニ", /ミニクーパー|MINI/],
-	["フィアット", /フィアット/], ["ボルボ", /ボルボ/], ["ジープ", /ジープ/], ["フォード", /フォード/], ["シボレー", /シボレー/], ["ハマー", /ハマー/], ["テスラ", /テスラ/],
-];
-const makerInt = tableOf(MAKERS_INT);
 const rank = (list, of) => Object.entries(countBy(list.filter((x) => of(x.n)), (x) => of(x.n))).sort((a, b) => b[1] - a[1]);
-
-// 乗り物の種類
-const RIDES = [
-	["バス", /(?<!キャン)バス|エルガ|ポンチョ|シターロ|コースター/],
-	["電車・きかんしゃ", /電車|江ノ電|電鉄|きかんしゃ/],
-	["ヘリコプター・飛行機", /ヘリ|スーパーピューマ|ジェット/],
-	["船", /巡視船/],
-	["バイク", /白バイ|ハンターカブ|スーパーカブ|CB1000F|KATANA|二輪/],
-];
-const rideOf = (n) => /輸送車|搬送車/.test(n) ? undefined : tableOf(RIDES)(n);
-const WORK = [
-	["建設機械・農業機械・フォークリフト", /日立建機|コマツ|コベルコ|ショベル|ブルドーザ|(?<!カ)ローラ|クレーン|リジッドダンプ|ロックドリル|ボルティンガー|ヤンマー|トラクター|ジェネオ|アスタコ/],
-	["トラック・トレーラー", /トラック|トレーラ|ダンプカー|ミキサー|タンクローリー|運搬車|輸送車|搬送車|キャリアカー|配送|集配|郵便車|清掃車|散水車|ポンプ車|レッカー|標識車|軌陸車|点検車|散布車|スーパーグレート|プロフィア|ギガ|エルフ/],
-];
-const workOf = (n) => emergencyOf(n) || rideOf(n) ? undefined : tableOf(WORK)(n);
 
 // トミカワールド・ギフトセット
 const world = rows.filter((r) => r.g === "world");

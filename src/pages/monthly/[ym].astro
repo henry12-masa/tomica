@@ -2,6 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import ItemTable from "../../components/ItemTable.astro";
 import AdUnit from "../../components/AdUnit.astro";
+import RelatedFeatures from "../../components/RelatedFeatures.astro";
+import { featuresForCars, featuresForItems } from "../../lib/themes.mjs";
 import { GROUP_SHORT, loadCatalogIndex, loadMonth, officialUrl, thisMonth, ymLabel } from "../../lib/catalog";
 
 const { ym = "" } = Astro.params;
@@ -21,6 +23,14 @@ const regular = items.filter((i) => i.g === "regular" || i.g === "long");
 const others = items.filter((i) => !(i.g === "regular" || i.g === "long"));
 const groups = [...new Set(others.map((i) => i.g))];
 const srcPages = [...new Set(items.map((i) => i.src))];
+// この月の車から関連する特集(年の新車・車の種類・区分)を出す
+const related = (() => {
+	const m = new Map(regular.length ? featuresForCars(regular.map((i) => ({ n: i.n, ym: i.ym })), Math.max(...regular.map((i) => i.no ?? 0))) : []);
+	m.delete("number-system");
+	if (!regular.some((i) => (i.no ?? 0) >= 121)) m.delete("long-tomica");
+	for (const [slug, label] of featuresForItems(others)) if (!m.has(slug)) m.set(slug, label);
+	return [...m];
+})();
 const regNames = regular.map((i) => i.n.replace(/^No\.\d+\s*/, "")).slice(0, 3).join("・");
 ---
 
@@ -57,6 +67,7 @@ const regNames = regular.map((i) => i.n.replace(/^No\.\d+\s*/, "")).slice(0, 3).
 					</>
 				))
 			}
+			<RelatedFeatures items={related} />
 			<p class="source">
 				出典:タカラトミー公式「トミカ 新製品情報」{srcPages.map((s, i) => (
 					<>

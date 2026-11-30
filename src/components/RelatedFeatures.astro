@@ -1,0 +1,39 @@
+---
+// 名簿のページから特集へのリンク。items は [slug, 表示する題名]
+interface Props {
+	items: [string, string][];
+	title?: string;
+}
+const { items, title = "関連する特集" } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<nav class="related-features" aria-label={title}>
+			<h2 class="related-features__title">{title}</h2>
+			<ul class="chips">
+				{items.map(([slug, label]) => (
+					<li>
+						<a href={`/posts/${slug}`} class="chip">{label}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	.related-features {
+		margin-top: var(--spacing-8);
+		padding: var(--spacing-5) var(--spacing-6);
+		background: var(--color-surface);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+	}
+
+	.related-features__title {
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		margin-bottom: var(--spacing-3);
+	}
+</style>
