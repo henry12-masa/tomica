@@ -1,5 +1,6 @@
 // 特集記事と「このサイトについて」。
 // 本文の書き方: "## 見出し" は h2、"> " は引用、それ以外は段落。
+//   "### 見出し" は h3、"- " で始まる行だけの段落は箇条書き。
 //   [[post:slug]]          特集へのリンク(題名が入る)
 //   [[/path|表示する文字]]  サイト内のページへのリンク(/monthly/2026-11、/number/85 など)
 // 数字は名簿(data/catalog/roster.mjs)から計算して入れる。名簿で確かめられないことは書かない。
@@ -38,7 +39,10 @@ function doc(source) {
 		.trim()
 		.split(/\n\s*\n/)
 		.map((para) => para.trim())
-		.map((para) => {
+		.flatMap((para) => {
+			if (para.startsWith("### ")) return block("h3", para.slice(4));
+			// "- " で始まる行の段落は箇条書き
+			if (para.startsWith("- ")) return para.split(/\n/).map((line) => ({ ...block("normal", line.replace(/^- /, "")), listItem: "bullet", level: 1 }));
 			if (para.startsWith("## ")) return block("h2", para.slice(3));
 			if (para.startsWith("> ")) return block("blockquote", para.slice(2));
 			return block("normal", para.replace(/\n/g, ""));
@@ -90,7 +94,10 @@ for (const r of regular) perMonth[r.ym] = (perMonth[r.ym] ?? 0) + 1;
 const monthsTwo = Object.values(perMonth).filter((n) => n === 2).length;
 const monthsAll = Object.keys(perMonth).length;
 
-/** その年の通常・ロングの新車を、月ごとの段落にする */
+/** 箇条書きの段落にする */
+const bullets = (items) => items.map((x) => `- ${x}`).join("\n");
+
+/** その年の通常・ロングの新車を、月ごとの小見出しと箇条書きにする */
 function yearParagraphs(year) {
 	const list = numbered.filter((r) => r.ym.startsWith(`${year}-`));
 	const byMonth = new Map();
@@ -104,7 +111,7 @@ function yearParagraphs(year) {
 			const extra = [r.day ? `${Number(r.day.slice(8))}日発売` : "", r.replaces ? `${r.replaces}と入れ替わり` : ""].filter(Boolean).join("、");
 			return `${numLink(r.no)} ${name}${extra ? `(${extra})` : ""}`;
 		});
-		return `${monthLink(ym, `${Number(ym.slice(5))}月`)}${ym > NOW_YM ? "(発売予定)" : ""}:${items.join("、")}`;
+		return `### ${monthLink(ym, `${Number(ym.slice(5))}月`)}${ym > NOW_YM ? "(発売予定)" : ""}\n\n${bullets(items)}`;
 	}).join("\n\n");
 }
 const yearCount = (year) => numbered.filter((r) => r.ym.startsWith(`${year}-`)).length;
@@ -204,7 +211,7 @@ const newLine = (r) => `${numLink(r.no)} ${noName(r.n)}(${monthLink(r.ym)}${r.ym
 /** [ラベル, 正規表現] の表で分けて、ラベルごとの段落にする */
 const groupParas = (table, list, of, line) => table.map(([label]) => {
 	const xs = list.filter((x) => of(x.n, x) === label);
-	return xs.length ? `${label}(${xs.length}台):${xs.map(line).join("、")}` : "";
+	return xs.length ? `### ${label}(${xs.length}台)\n\n${bullets(xs.map(line))}` : "";
 }).filter(Boolean).join("\n\n");
 const tableOf = (table) => (n) => table.find(([, re]) => re.test(n))?.[0];
 
@@ -367,7 +374,7 @@ ${numbered.filter((r) => r.ym.startsWith("2026") && r.moved).map((r) => `${r.n}�
 
 ## 年ごとの新車
 
-${Object.entries(longByYear).map(([y, rs]) => `${y}年(${rs.length}台):${rs.map((r) => `${numLink(r.no)} ${r.n.replace(/^No\.\d+\s*/, "")}(${Number(r.ym.slice(5))}月${r.ym > NOW_YM ? "発売予定" : ""}${r.replaces ? `、${r.replaces}と入れ替わり` : ""})`).join("、")}`).join("\n\n")}
+${Object.entries(longByYear).map(([y, rs]) => `### ${y}年(${rs.length}台)\n\n${bullets(rs.map((r) => `${numLink(r.no)} ${r.n.replace(/^No\.\d+\s*/, "")}(${Number(r.ym.slice(5))}月${r.ym > NOW_YM ? "発売予定" : ""}${r.replaces ? `、${r.replaces}と入れ替わり` : ""})`))}`).join("\n\n")}
 
 ## 値段
 
@@ -409,7 +416,7 @@ ${Object.entries(premiumByYear).map(([y, n]) => `${y}年は${n}件`).join("、")
 
 ${EMERGENCY.map(([label]) => {
 	const ls = emergencyNow.filter((l) => emergencyOf(l.n) === label);
-	return ls.length ? `${label}(${ls.length}台):${ls.map((l) => `${numLink(l.no)} ${l.n.replace(/^No\.\d+\s*/, "")}`).join("、")}` : "";
+	return ls.length ? `### ${label}(${ls.length}台)\n\n${bullets(ls.map((l) => `${numLink(l.no)} ${l.n.replace(/^No\.\d+\s*/, "")}`))}` : "";
 }).filter(Boolean).join("\n\n")}
 
 これは${TODAY_JA}時点の公式の商品ラインナップによります。番号の車は新車が出ると入れ替わるので、買うときは公式のページでも確かめてください。
@@ -418,7 +425,7 @@ ${EMERGENCY.map(([label]) => {
 
 ${EMERGENCY.map(([label]) => {
 	const rs = emergencyNew.filter((r) => emergencyOf(r.n) === label);
-	return rs.length ? `${label}(${rs.length}台):${rs.map((r) => `${numLink(r.no)} ${r.n.replace(/^No\.\d+\s*/, "")}(${monthLink(r.ym)}${r.ym > NOW_YM ? "発売予定" : ""})`).join("、")}` : "";
+	return rs.length ? `### ${label}(${rs.length}台)\n\n${bullets(rs.map((r) => `${numLink(r.no)} ${r.n.replace(/^No\.\d+\s*/, "")}(${monthLink(r.ym)}${r.ym > NOW_YM ? "発売予定" : ""})`))}` : "";
 }).filter(Boolean).join("\n\n")}
 
 当サイトの名簿(公式の新製品情報、${ymJa(first)}〜${ymJa(last)}、発売予定の分を含む)にある番号つきの新車${numbered.length}台のうちの${emergencyNew.length}台です。
@@ -447,7 +454,7 @@ ${Object.entries(countBy(dream, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}�
 
 ## ${NOW_YM.slice(0, 4)}年の新製品
 
-${dream.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("、")}
+${bullets(dream.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine))}
 
 すべての商品は[[/catalog/dream|ドリームトミカの名簿]]で年ごとに見られます。
 `),
@@ -474,7 +481,7 @@ ${charSeries.filter(([, n]) => n >= 10).map(([s]) => {
 
 ${charSeries.map(([s]) => {
 	const rs = character.filter((r) => r.series === s && r.ym.startsWith(NOW_YM.slice(0, 4)));
-	return rs.length ? `${s}(${rs.length}件):${rs.map(itemLine).join("、")}` : "";
+	return rs.length ? `### ${s}(${rs.length}件)\n\n${bullets(rs.map(itemLine))}` : "";
 }).filter(Boolean).join("\n\n")}
 
 すべての商品は[[/catalog/character|キャラクターの名簿]]で年ごとに見られます。
@@ -603,7 +610,7 @@ ${Object.entries(countBy(world, (r) => r.ym.slice(0, 4))).map(([y, n]) => `${y}�
 
 ## ${NOW_YM.slice(0, 4)}年の新製品
 
-${world.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("、")}
+${bullets(world.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine))}
 
 すべての商品は[[/catalog/world|トミカワールド・ギフトセットの名簿]]で年ごとに見られます。
 `),
@@ -628,7 +635,7 @@ ${futureNote(robots)}名簿は${ymJa(first)}からなので、それより前に
 
 ## ${NOW_YM.slice(0, 4)}年の新製品
 
-${robots.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("、")}
+${bullets(robots.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine))}
 
 これらの商品は、[[/catalog/other|そのほかの名簿]]で年ごとに見られます。
 `),
@@ -640,13 +647,17 @@ ${robots.filter((r) => r.ym.startsWith(NOW_YM.slice(0, 4))).map(itemLine).join("
 
 ## 年末の「福」のトミカ
 
-商品名に「福」の字が入るトミカは、名簿に${fuku.length}件あります。${fuku.map((r) => `${r.ym.slice(0, 4)}年は${monthLink(r.ym, `${Number(r.ym.slice(5))}月`)}${r.day ? `${Number(r.day.slice(8))}日` : ""}${r.ym > NOW_YM ? "発売予定" : "発売"}の${r.n}(${priceJa(r)})`).join("、")}です。${fukuGap.length ? `${fukuGap.map((y) => `${y}年`).join("・")}には、名簿に「福」の字のトミカはありません。` : ""}
+商品名に「福」の字が入るトミカは、名簿に${fuku.length}件あります。
+
+${bullets(fuku.map((r) => `${r.ym.slice(0, 4)}年:${r.n}(${monthLink(r.ym, `${Number(r.ym.slice(5))}月`)}${r.day ? `${Number(r.day.slice(8))}日` : ""}${r.ym > NOW_YM ? "発売予定" : "発売"}、${priceJa(r)})`))}
+
+${fukuGap.length ? `${fukuGap.map((y) => `${y}年`).join("・")}には、名簿に「福」の字のトミカはありません。` : ""}
 
 ## 1月1日に発売される販売店オリジナル
 
 公式の新製品情報で発売日が1月1日の販売店オリジナルは、${newYear.length}件です。どの年も、イオン・イトーヨーカドー・トイザらスなどのお店ごとに1台ずつです。
 
-${yearsOf(newYear).map((y) => `${y}年:${newYear.filter((r) => r.ym.startsWith(y)).map((r) => `${r.n}(${priceJa(r)})`).join("、")}`).join("\n\n")}
+${yearsOf(newYear).map((y) => `### ${y}年\n\n${bullets(newYear.filter((r) => r.ym.startsWith(y)).map((r) => `${r.n}(${priceJa(r)})`))}`).join("\n\n")}
 
 イオンの商品名にある「NO.48」「NO.53」などの番号は、通常のトミカ(No.1〜120)の同じ番号の車とは別のものです。
 
@@ -662,7 +673,7 @@ ${yearsOf(newYear).map((y) => `${y}年:${newYear.filter((r) => r.ym.startsWith(y
 
 ${ANNIV.map(([k]) => {
 	const rs = anniv.filter((r) => annivOf(r) === k);
-	return rs.length ? `## ${k}(${rs.length}件)\n\n${rs.map(itemLine).join("、")}` : "";
+	return rs.length ? `## ${k}(${rs.length}件)\n\n${bullets(rs.map(itemLine))}` : "";
 }).filter(Boolean).join("\n\n")}
 
 ## 読むときの注意

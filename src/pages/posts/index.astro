@@ -28,6 +28,15 @@ const tagsByEntry = await getTermsForEntries(
 	"tag",
 );
 
+// テーマで探す(最初のページだけに出す)。slug は data/features.mjs の特集と合わせる
+const THEMES: { label: string; items: [string, string][] }[] = [
+	{ label: "はじめに", items: [["number-system", "番号と入れ替わりのしくみ"], ["price-history", "値段の移り変わり"]] },
+	{ label: "年ごとの新車", items: [2026, 2025, 2024, 2023, 2022, 2021, 2020].map((y) => [`new-cars-${y}`, `${y}年`]) },
+	{ label: "車の種類で探す", items: [["emergency-vehicles", "パトカー・消防車・救急車"], ["working-vehicles", "はたらく車"], ["rides-other", "バス・電車・ヘリ・船・バイク"], ["makers-japan", "国産メーカー別"], ["makers-import", "外国車"]] },
+	{ label: "シリーズで探す", items: [["long-tomica", "ロングトミカ"], ["tomica-premium", "トミカプレミアム"], ["dream-tomica", "ドリームトミカ"], ["character-tomica", "キャラクター"], ["tomica-world", "トミカワールド・ギフトセット"], ["transforming-series", "ジョブレイバーなど"], ["shop-original", "販売店オリジナル"]] },
+	{ label: "季節・記念", items: [["new-year-tomica", "お正月のトミカ"], ["anniversary-tomica", "周年記念の商品"]] },
+];
+
 const postsWithTags = posts.map((post) => ({
 	post,
 	tags: tagsByEntry.get(post.data.id) ?? [],
@@ -39,9 +48,33 @@ const postsWithTags = posts.map((post) => ({
 		<div class="frame">
 			<p class="eyebrow">Archive</p>
 			<h1 class="intro__title">特集</h1>
-			<p class="intro__lead">トミカの番号のしくみ、区分の違い、はじめての1台の選び方など、名簿をまたいで読む記事。</p>
+			<p class="intro__lead">トミカの番号のしくみや値段の移り変わり、年ごとの新車、車の種類やシリーズごとのまとめなど、名簿をまたいで読む記事。数字はどれも公式の新製品情報から数えています。</p>
 		</div>
 	</header>
+
+	{
+		!cursor && (
+			<nav class="band section themes" aria-labelledby="themes-title">
+				<div class="frame">
+					<h2 id="themes-title" class="eyebrow">テーマで探す</h2>
+					<dl class="themes__list">
+						{THEMES.map((t) => (
+							<div class="themes__row">
+								<dt class="themes__label">{t.label}</dt>
+								<dd>
+									<ul class="chips">
+										{t.items.map(([slug, label]) => (
+											<li><a href={`/posts/${slug}`} class="chip">{label}</a></li>
+										))}
+									</ul>
+								</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</nav>
+		)
+	}
 
 	<section class="band section archive-band">
 		<div class="frame">
@@ -89,6 +122,30 @@ const postsWithTags = posts.map((post) => ({
 	/* The band's rule doubles as the first row divider */
 	.archive-band {
 		padding-block-start: 0;
+	}
+
+	.themes__list {
+		display: grid;
+		gap: 0.75rem;
+		margin-block-start: 0.75rem;
+	}
+
+	.themes__row {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 0.5rem 1rem;
+		align-items: baseline;
+	}
+
+	.themes__label {
+		font-weight: 600;
+		font-size: 0.875rem;
+	}
+
+	@media (max-width: 640px) {
+		.themes__row {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.archive__list {
