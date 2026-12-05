@@ -25,6 +25,10 @@ interface Props {
 	publishedTime?: string | null;
 	modifiedTime?: string | null;
 	author?: string | null;
+	/** パンくず(ホームは自動で先頭に入る)。[表示名, パス] */
+	breadcrumbs?: [string, string][];
+	/** そのページだけの構造化データ(schema.org) */
+	jsonLd?: Record<string, unknown>[];
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
 }
@@ -40,6 +44,8 @@ const {
 	publishedTime,
 	modifiedTime,
 	author,
+	breadcrumbs,
+	jsonLd = [],
 	content,
 } = Astro.props;
 const [settingsResult, menuResult] = await Promise.all([
@@ -110,6 +116,25 @@ function navCurrent(url: string): "page" | "true" | undefined {
 	return undefined;
 }
 
+// 構造化データ: パンくずと、ページから渡されたもの
+const structured = [
+	...(breadcrumbs?.length
+		? [{
+			"@context": "https://schema.org",
+			"@type": "BreadcrumbList",
+			itemListElement: [["ホーム", "/"] as [string, string], ...breadcrumbs].map(([name, path], i) => ({
+				"@type": "ListItem",
+				position: i + 1,
+				name,
+				item: `${Astro.url.origin}${path}`,
+			})),
+		}]
+		: []),
+	...jsonLd.map((x) => ({ "@context": "https://schema.org", ...x })),
+];
+// </script> などで閉じられないように < をエスケープする
+const ldJson = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
+
 const lang = getSiteLocale() ?? "ja";
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "";
 const year = new Date().getFullYear();
@@ -125,6 +150,7 @@ const year = new Date().getFullYear();
 		<title>{fullTitle}</title>
 		<meta name="google-site-verification" content="sj81aMapOycGDxGD8bPJFtzndB3WFVwBMwl-FEj5SMk" />
 		<EmDashHead page={pageCtx} />
+		{structured.map((x) => <script type="application/ld+json" set:html={ldJson(x)} />)}
 		<script
 			is:inline
 			async

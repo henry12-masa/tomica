@@ -35,6 +35,13 @@ const regNames = regular.map((i) => i.n.replace(/^No\.\d+\s*/, "")).slice(0, 3).
 ---
 
 <Base
+	breadcrumbs={[["月別の新製品", "/monthly"], [label, `/monthly/${ym}`]]}
+	jsonLd={items.length ? [{
+		"@type": "ItemList",
+		name: `${label}のトミカ新製品`,
+		numberOfItems: items.length,
+		itemListElement: [...regular, ...others].map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.n })),
+	}] : []}
 	title={`${label}発売のトミカ新製品${future ? "(発売予定)" : ""}`}
 	description={`${label}${future ? "発売予定" : "発売"}のトミカ新製品${items.length}件。${regNames ? `通常トミカは${regNames}など。` : ""}番号・価格・入れ替わる車を公式の新製品情報で確かめた一覧です。`}
 >

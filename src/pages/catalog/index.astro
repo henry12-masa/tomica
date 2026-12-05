@@ -9,7 +9,7 @@ Astro.response.headers.set("Cache-Control", "public, max-age=3600");
 const fmt = new Intl.NumberFormat("ja-JP");
 ---
 
-<Base
+<Base breadcrumbs={[["区分別の名簿", "/catalog"]]}
 	title="トミカ 新製品名簿(区分別・2020年〜)"
 	description={`2020年1月からのトミカ新製品${fmt.format(index.total)}件を、通常トミカ・ロングトミカ・トミカプレミアム・ドリームトミカなどの区分と年で並べた名簿。タカラトミー公式の新製品情報で確かめています。`}
 >

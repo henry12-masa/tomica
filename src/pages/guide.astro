@@ -23,7 +23,7 @@ const groups = await Promise.all(
 const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
 ---
 
-<Base
+<Base breadcrumbs={[["区分ガイド", "/guide"]]}
 	title="トミカの区分ガイド(通常・ロング・プレミアム・ドリームなど)"
 	description="通常のトミカ(No.1〜120)、ロングトミカ(No.121〜150)、トミカプレミアム、ドリームトミカ、トミカワールドなど、トミカの区分の違いを、公式の情報と名簿の価格でまとめたガイド。"
 >

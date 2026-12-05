@@ -27,6 +27,13 @@ const lineupUrl = `https://www.takaratomy.co.jp/products/tomica/lineup/regular/$
 
 <Base
 	title={`トミカ No.${no}${curName ? ` ${curName}` : ""}|歴代の車と入れ替わり`}
+	breadcrumbs={[["番号ごとの移り変わり", "/number"], [`No.${no}`, `/number/${no}`]]}
+	jsonLd={history.length ? [{
+		"@type": "ItemList",
+		name: `2020年からのトミカ No.${no}`,
+		numberOfItems: history.length,
+		itemListElement: history.map((h, i) => ({ "@type": "ListItem", position: i + 1, name: `${h.n}(${releaseLabel(h)})` })),
+	}] : []}
 	description={`トミカ No.${no}のいまの車${curName ? `(${curName})` : ""}と、2020年以降にNo.${no}で発売された${entry.history.length}台。発売月と入れ替わった車を、タカラトミー公式の情報で確かめています。`}
 >
 	<header class="band intro">

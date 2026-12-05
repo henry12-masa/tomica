@@ -24,6 +24,7 @@ const amazon = guide?.amazon ? [{ label: guide.amazon.label, url: amazonSearchUr
 
 <Base
 	title={`${info.label}の新製品一覧(2020年〜)`}
+	breadcrumbs={[["区分別の名簿", "/catalog"], [info.label, `/catalog/${group}`]]}
 	description={`${info.label}の新製品${info.count}件を発売月の新しい順に。番号・価格・入れ替わる車を、タカラトミー公式の新製品情報で確かめた名簿です。`}
 >
 	<header class="band intro">

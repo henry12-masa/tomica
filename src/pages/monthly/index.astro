@@ -15,7 +15,7 @@ for (const m of [...index.months].reverse()) {
 }
 ---
 
-<Base
+<Base breadcrumbs={[["月別の新製品", "/monthly"]]}
 	title="トミカ 月別の新製品一覧(2020年1月〜)"
 	description={`トミカの新製品を発売月ごとに並べた一覧。${ymLabel(index.first)}から${ymLabel(index.last)}まで${index.total.toLocaleString("ja-JP")}件。番号・車名・価格・入れ替わる車を、タカラトミー公式の新製品情報で確かめています。`}
 >

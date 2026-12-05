@@ -126,6 +126,7 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 	publishedTime={post.data.publishedAt?.toISOString() ?? null}
 	modifiedTime={post.data.updatedAt.toISOString()}
 	content={{ collection: "posts", id: post.data.id, slug }}
+	breadcrumbs={[["特集", "/posts"], [post.data.title, `/posts/${slug}`]]}
 >
 	<article class="post">
 		<header class="intro post-header">
