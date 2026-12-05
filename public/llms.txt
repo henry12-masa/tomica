@@ -1,0 +1,26 @@
+# 乗り継ぐ
+
+> トミカの新製品を、タカラトミー公式の発売情報で月ごと・番号ごとにたどれる名簿サイト。2020年1月からの全件と、No.1〜150の入れ替わりの記録つき。
+
+- 公開URL: https://tomica.napoblog.com/
+- 運営: [ナポブログ](https://napoblog.com/)
+
+## 主なページ
+
+- [トップ(今月と来月の通常トミカ)](https://tomica.napoblog.com/)
+- [月別の新製品](https://tomica.napoblog.com/monthly)
+- [番号ごとの移り変わり](https://tomica.napoblog.com/number)
+- [区分別の名簿](https://tomica.napoblog.com/catalog)
+- [区分ガイド](https://tomica.napoblog.com/guide)
+- [特集](https://tomica.napoblog.com/posts)
+- [検索(名簿の商品名+特集)](https://tomica.napoblog.com/search)
+- [このサイトについて](https://tomica.napoblog.com/pages/about)
+
+## 機械可読データ
+
+- [サイトマップ](https://tomica.napoblog.com/sitemap.xml)
+- [RSSフィード](https://tomica.napoblog.com/rss.xml)
+
+最終更新: 2026-12-05
+
+<!-- aio-generated -->
