@@ -4,7 +4,7 @@ import { loadCatalogIndex } from "../lib/catalog";
 // EmDash のサイトマップに入らない固定ページと、名簿のページ(月別・番号別・区分別)
 export const GET: APIRoute = async ({ url }) => {
 	const index = await loadCatalogIndex(url.origin);
-	const paths = ["/monthly", "/number", "/catalog", "/guide"];
+	const paths = ["/posts", "/monthly", "/number", "/catalog", "/guide"];
 	for (const [ym] of index?.months ?? []) paths.push(`/monthly/${ym}`);
 	for (let no = 1; no <= 150; no++) paths.push(`/number/${no}`);
 	for (const g of index?.groups ?? []) paths.push(`/catalog/${g.slug}`);
