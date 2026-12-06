@@ -24,9 +24,10 @@ const [cur, next] = await Promise.all([loadMonth(curYm, Astro.url.origin), nextY
 const regOf = (list: typeof cur) => (list ?? []).filter((i) => i.g === "regular" || i.g === "long");
 const fmt = new Intl.NumberFormat("ja-JP");
 const recent = [...index.months].reverse().slice(0, 12);
+// トップは検索結果でサイトの中身が分かるように、サイト名の前に何の名簿かを書く
 ---
 
-<Base title={siteTitle} description={siteTagline}>
+<Base title="トミカの新製品名簿|月別・番号ごと(2020年〜)" description={siteTagline}>
 	<header class="band intro">
 		<div class="frame hero">
 			<div>
