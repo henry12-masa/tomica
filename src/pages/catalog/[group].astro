@@ -18,7 +18,7 @@ Astro.response.headers.set("Cache-Control", "public, max-age=3600");
 const years = [...info.years].reverse();
 const lists = await Promise.all(years.map(([y]) => loadGroupYear(group, y, Astro.url.origin)));
 const guide = GROUP_GUIDE[group];
-const related: [string, string][] = (GROUP_FEATURES[group] ?? []).map((slug: string) => [slug, FEATURE_LABELS[slug]]);
+const related: [string, string][] = ((GROUP_FEATURES as Record<string, string[]>)[group] ?? []).map((slug) => [slug, (FEATURE_LABELS as Record<string, string>)[slug]]);
 const amazon = guide?.amazon ? [{ label: guide.amazon.label, url: amazonSearchUrl(guide.amazon.query) }] : [];
 ---
 
