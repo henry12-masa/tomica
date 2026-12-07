@@ -106,3 +106,27 @@ export function normalizeForSearch(s: string) {
 export function thisMonth() {
 	return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
 }
+
+/** 今日(日本時間)の YYYY-MM-DD */
+export function today() {
+	return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+}
+
+type HistoryItem = NumberEntry["history"][number];
+const same = (a: string, b: string) => a.normalize("NFKC").replace(/\s/g, "") === b.normalize("NFKC").replace(/\s/g, "");
+const released = (h: HistoryItem) => (h.day ? h.day <= today() : h.ym < thisMonth());
+
+/**
+ * いまの車と、これから入れ替わる車。
+ * 公式ラインナップは取得した日の車なので、そのあとに新製品情報の車が発売されていたら、そちらをいまの車にする。
+ * was は、ラインナップに載っていた前の車(発売後にだけ入る)。
+ */
+export function numberStatus(e: NumberEntry): {
+	current: { n: string; act?: string; since?: HistoryItem; was?: string } | null;
+	next?: HistoryItem;
+} {
+	const last = e.history.at(-1);
+	if (!e.current || !last || !last.rep || !same(last.rep, e.current.n)) return { current: e.current };
+	if (released(last)) return { current: { n: last.n, since: last, was: e.current.n } };
+	return { current: e.current, next: last };
+}

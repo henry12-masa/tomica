@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AdUnit from "../../components/AdUnit.astro";
-import { loadCatalogIndex, loadNumbers, officialUrl, releaseLabel } from "../../lib/catalog";
+import { loadCatalogIndex, loadNumbers, numberStatus, officialUrl, releaseLabel } from "../../lib/catalog";
 import { amazonSearchUrl, cleanName } from "../../lib/amazon";
 import RelatedFeatures from "../../components/RelatedFeatures.astro";
 import { featuresForCars } from "../../lib/themes.mjs";
@@ -14,7 +14,9 @@ Astro.response.headers.set("Cache-Control", "public, max-age=3600");
 
 const entry = numbers.find((x) => x.no === no)!;
 const history = [...entry.history].reverse();
-const curName = entry.current?.n.replace(/^No\.\d+\s*/, "") ?? "";
+// 公式ラインナップの取得後に発売された車があれば、そちらをいまの車にする。発売前なら「次の車」
+const { current: cur, next } = numberStatus(entry);
+const curName = cur?.n.replace(/^No\.\d+\s*/, "") ?? "";
 const long = no >= 121;
 // いまの車と2020年からの車の名前・発売年から、関連する特集を出す
 const related = featuresForCars([...(entry.current ? [{ n: entry.current.n }] : []), ...entry.history], no);
@@ -52,13 +54,15 @@ const lineupUrl = `https://www.takaratomy.co.jp/products/tomica/lineup/regular/$
 		<div class="frame">
 			<h2 id="now-h" class="section-head__title">いまのNo.{no}</h2>
 			{
-				entry.current ? (
+				cur ? (
 					<div class="now">
-						<p class="now__name">{entry.current.n}</p>
-						{entry.current.act && <p class="now__act">機能:{entry.current.act}</p>}
+						<p class="now__name">{cur.n}</p>
+						{cur.act && <p class="now__act">機能:{cur.act}</p>}
+						{cur.since && cur.was && <p class="now__act">{releaseLabel(cur.since)}発売。{cur.was}と入れ替わりました(公式ラインナップに載る前のため、新製品情報をもとに書いています)。</p>}
+						{next && <p class="now__next">次の車:<strong>{next.n}</strong>({releaseLabel(next)}発売予定)と入れ替わります。</p>}
 						<p class="now__links">
 							<a href={lineupUrl} rel="noopener" target="_blank">公式ラインナップ</a>
-							<a href={amazonSearchUrl(`トミカ ${cleanName(entry.current.n)}`)} rel="sponsored noopener" target="_blank">Amazonで探す</a>
+							<a href={amazonSearchUrl(`トミカ ${cleanName(cur.n)}`)} rel="sponsored noopener" target="_blank">Amazonで探す</a>
 						</p>
 					</div>
 				) : (
@@ -76,7 +80,7 @@ const lineupUrl = `https://www.takaratomy.co.jp/products/tomica/lineup/regular/$
 								<div>
 									<p class="hist__name">
 										{h.n}
-										{i === 0 && history.length > 0 && entry.current && h.n.normalize("NFKC").replace(/\s/g, "") === entry.current.n.normalize("NFKC").replace(/\s/g, "") && <span class="hist__tag">いまの車</span>}
+										{i === 0 && history.length > 0 && cur && h.n.normalize("NFKC").replace(/\s/g, "") === cur.n.normalize("NFKC").replace(/\s/g, "") && <span class="hist__tag">いまの車</span>}
 									</p>
 									{h.rep && <p class="hist__note">この車と入れ替わり:{h.rep}</p>}
 									{h.first && <p class="hist__note">{h.first}</p>}
@@ -130,6 +134,14 @@ const lineupUrl = `https://www.takaratomy.co.jp/products/tomica/lineup/regular/$
 		margin-top: var(--spacing-2);
 		font-size: var(--font-size-sm);
 		color: var(--color-text-secondary);
+	}
+
+	.now__next {
+		margin-top: var(--spacing-3);
+		padding: var(--spacing-2) var(--spacing-3);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		font-size: var(--font-size-sm);
 	}
 
 	.now__links {

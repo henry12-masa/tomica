@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { loadCatalogIndex, loadNumbers, ymLabel } from "../../lib/catalog";
+import { loadCatalogIndex, loadNumbers, numberStatus, ymLabel } from "../../lib/catalog";
 
 const [index, numbers] = await Promise.all([loadCatalogIndex(Astro.url.origin), loadNumbers(Astro.url.origin)]);
 if (!index || !numbers) return new Response("名簿データを読み込めませんでした", { status: 500 });
@@ -36,11 +36,12 @@ const blocks = [
 						<ul class="nums">
 							{numbers.filter((x) => x.no >= b.from && x.no <= b.to).map((x) => {
 								const last = x.history.at(-1);
+								const cur = numberStatus(x).current;
 								return (
 									<li>
 										<a href={`/number/${x.no}`} class="num">
 											<span class="num__no">No.{x.no}</span>
-											<span class="num__name">{x.current ? x.current.n.replace(/^No\.\d+\s*/, "") : "—"}</span>
+											<span class="num__name">{cur ? cur.n.replace(/^No\.\d+\s*/, "") : "—"}</span>
 											<span class="num__meta">
 												{x.history.length > 0 ? `2020年から${x.history.length}台・最新 ${ymLabel(last!.ym)}` : "2020年以降の新車なし"}
 											</span>
