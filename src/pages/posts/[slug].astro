@@ -1,4 +1,5 @@
 ---
+import { keepTogether } from "../../lib/text";
 import {
 	getEmDashEntry,
 	getEmDashCollection,
@@ -160,9 +161,7 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 							</ul>
 						)
 					}
-					<h1 class="intro__title post-header__title" {...post.edit.title}>
-						{post.data.title}
-					</h1>
+					<h1 class="intro__title post-header__title" {...post.edit.title} set:html={keepTogether(post.data.title)} />
 					{
 						post.data.excerpt && (
 							<p class="intro__lead post-header__lead" {...post.edit.excerpt}>

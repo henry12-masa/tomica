@@ -2,6 +2,7 @@
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import Byline from "./Byline.astro";
+import { keepTogether } from "../lib/text";
 import { formatDate } from "../utils/locale";
 import { formatReadingTime, getReadingTime } from "../utils/reading-time";
 
@@ -67,9 +68,7 @@ const sizes = {
 				}
 				<span>{readingTime}</span>
 			</span>
-			<Heading class="post__title" id={titleId} {...post.edit.title}>
-				{title}
-			</Heading>
+			<Heading class="post__title" id={titleId} {...post.edit.title} set:html={keepTogether(title)} />
 			{
 				post.data.excerpt && (
 					<p class="post__excerpt" {...post.edit.excerpt}>

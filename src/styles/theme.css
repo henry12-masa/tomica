@@ -45,3 +45,8 @@ h1, h2, h3, .feature__title {
 	word-break: auto-phrase;
 	text-wrap: balance;
 }
+
+/* 見出しの「(No.1〜150)」などを途中で折り返さない(src/lib/text.ts の keepTogether) */
+.nobr {
+	white-space: nowrap;
+}
